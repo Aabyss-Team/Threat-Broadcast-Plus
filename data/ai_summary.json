@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-18 07:19:38",
+  "generated_at": "2026-12-18 11:24:19",
   "window_days": 5,
   "count": 30,
   "model": "k3",
   "web_search": true,
-  "content": "近5天漏洞态势以边界设备在野利用为主。最值得立即关注的是 CVE-2026-131524（Cisco ASA/FTD VPN Web 服务堆溢出，CVSS 10.0，未认证远程 root 级代码执行，Cisco 确认在野利用，属边界设备最高优先级，须立即按官方升级矩阵打补丁并排查失陷迹象）；CVE-2026-142383（Fortinet FortiWeb GUI 路径穿越认证绕过，CVSS 9.8，已公开 PoC 且观测到攻击者利用其窃取配置、横向进入内网，公开利用代码见 https://github.com/pouyadarabi/CVE-2026-142383 ，须立即升级至 8.0.6/7.6.10 等修复版本并限制管理面暴露）；CVE-2026-151754（Barracuda ESG 邮件日志 Web 端点未认证命令注入，已在少量设备被在野利用，补丁 BNSF-40690，邮件网关历史多次遭大规模攻击，须紧急处置）；CVE-2026-154269（Drupal Core JSON:API 缺失授权，未认证攻击者可读取受限数据，CISA 已列入 KEV，使用 Drupal 的站点应立即升级）。此外 CVE-2026-133146（PingAM 输入校验缺陷）与 CVE-2026-145705（Windows 越界读）同为 KEV 在野利用项，涉及身份认证基础设施与 Windows 终端，也应纳入本周紧急修复。高危但暂未列入 KEV 的还包括 CVE-2026-138442（ServiceNow AI 平台沙箱逃逸致未认证 RCE，影响面广但检索未获公开 PoC）、CVE-2026-155242（Chrome FileAPI UAF 沙箱外执行）及 CVE-2026-121878/121879（西门子 SICAM 硬编码凭据与 0day 目录穿越 RCE，能源行业需关注）。清单中未见明确国产厂商产品漏洞，国内产品相关项未检索到。除 FortiWeb 的 PoC 外，其余漏洞在 GitHub、Exploit-DB、Sploitus 未检索到可靠公开 EXP，请勿轻信非官方来源。总体建议：优先修复 KEV 六项，收敛 VPN/WAF/邮件网关管理面暴露，同步开展失陷排查。"
+  "content": "本时间窗口内风险高度集中于边界设备与邮件网关类资产。最值得立即关注的六个漏洞：一是 CVE-2026-131524（Cisco ASA/FTD VPN Web 服务器堆溢出，CVSS 10.0，未认证远程以 root 执行代码，CISA 已列入 KEV 且在野利用活跃，应立即升级固件并排查 VPN Web 服务暴露面与入侵痕迹）；二是 CVE-2026-151754（Barracuda ESG 邮件日志接口未认证 OS 命令注入，攻击者已获取 root 并植入持久化文件、清除日志，应立即安装 BNSF-40690 补丁并做取证排查）；三是 CVE-2026-142383（FortiWeb 路径遍历致认证绕过并以管理员身份执行任意请求，PoC 公开三天内即被利用，GitHub 已检索到 PoC：https://github.com/pouyadarabi/CVE-2026-142383 ，需升级至 8.0.6 等修复版本并检查配置是否被窃取）；四是 CVE-2026-154269（Drupal Core JSON:API 授权缺失，未认证可越权读取受限数据，已被 CISA 收录，应尽快升级核心并审计接口访问日志）；五是 CVE-2026-138442（ServiceNow AI 平台沙箱逃逸导致未认证任意代码执行，影响面广，建议立即应用 2026 年 12 月更新至 Zurich Patch 12 W46 或更高版本）；六是 CVE-2026-155242（Chrome FileAPI 释放后使用可逃逸沙箱执行任意代码，CVSS 9.6，应强制推送浏览器更新）。此外 CVE-2026-133146（PingAM）与 CVE-2026-145705（Windows 越界读）已在野利用，补丁优先级同样靠前。国内产品方面，Tenda（腾达）HG15 AX1500 光猫存在 CVE-2026-134905 硬编码超级用户凭据及未公开后门，CISA 已发布 ICSA-26-351-07 且厂商暂无修复，建议立即限制管理面访问、更换默认口令并评估设备替换。其余漏洞（Microsoft 系列信息泄露、Siemens SICAM 0Day、XStream 反序列化等）在 exploit-db、sploitus、GitHub 上暂未检索到公开 PoC/EXP，可列入常规补丁周期并持续监测。"
 }
