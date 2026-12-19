@@ -25,7 +25,7 @@
             <h1>威胁情报播报</h1>
             <p class="lede">自动聚合公开漏洞情报源，每 4 小时更新一次，聚焦最新披露与已被在野利用的高危漏洞，并提供 Kimi K3 模型的分析，能够马上锁定近 5 天的重大漏洞。</p>
             <div class="hero-meta">
-                <span class="meta-item"><span class="meta-dot" aria-hidden="true"></span>最后更新 <time datetime="2026-12-19T11:18:45+08:00">2026-12-19 11:18:45</time></span>
+                <span class="meta-item"><span class="meta-dot" aria-hidden="true"></span>最后更新 <time datetime="2026-12-19T17:48:43+08:00">2026-12-19 17:48:43</time></span>
                 <span class="meta-item">18 个情报源</span>
                 <span class="meta-item">1027 条记录</span>
             </div>
@@ -62,8 +62,8 @@
                 <span class="ai-badge">AI 研判</span>
                 <h2 id="ai-summary-title">近期高风险漏洞研判</h2>
             </div>
-            <p class="ai-summary-text">本时间窗口内风险最高的是 Mitel MiCollab 系列漏洞，CVE-2026-155112、CVE-2026-155111、CVE-2026-155117、CVE-2026-146857、CVE-2026-146859、CVE-2026-146868 已被 CISA 列入 KEV 并确认在野利用，涵盖命令注入、SQL 注入和危险文件上传（CVE-2026-146868 CVSS 9.9），攻击链完整、无需认证即可远程代码执行，且 CISA 给出的修复期限为 12 月 21 日，使用 MiCollab/MiVoice 的组织应立即升级至官方修复版本、临时隔离公网暴露面并排查入侵痕迹。其次需重点关注 CVE-2026-154293（XStream RecordConverter 在 JDK 14+ 上绕过类型白名单），Java 生态使用极广，反序列化绕过可直接导致 RCE，应尽快升级 XStream 并审查依赖传递引入；CVE-2026-86036（WeeChat relay &quot;plain&quot; 密码算法认证绕过）利用门槛极低，暴露 relay 端口的实例可被直接接管，应立即升级并修改凭据；CVE-2026-153059/CVE-2026-153060（cluster-api-provider-azure 任意文件读取与跨命名空间凭据窃取）对使用 Azure 托管 K8s 的环境威胁直接，需升级 CAPZ 并轮换可能泄露的 Azure 凭据；此外 CVE-2026-144287（Amazon FreeRTOS-Plus-TCP UAF，远程未认证）影响大量物联网/嵌入式设备，补丁推进慢，建议结合网络隔离缓解。国内产品方面，Tozed（通则康威）ZLT X300 5G CPE 路由器存在 CVE-2026-147761 TR-069/CWMP 命令注入（CVSS 9.4，CISA ICSA-26-351-08），属国产 CPE 设备高危漏洞，运营商侧暴露面大，应升级固件并限制 CWMP 管理面访问。PoC/EXP 检索结果：Mitel 系列在 github.com、exploit-db.com、sploitus.com 暂未检索到公开利用代码，仅有 CISA KEV 与厂商通告（参考：https://brandefense.io/security-news/mitel-micollab-misa-2026-0015-cisa-kev-alert/）；CVE-2026-147761 有 CISA ICS 通告及分析（https://aviatrix.ai/threat-research-center/icsa-26-351-08-tozed-zlt-x300-cve-2026-147761/）但未见公开 EXP；CVE-2026-154293、CVE-2026-86036 及其余条目在上述平台均未检索到公开 PoC/EXP。</p>
-            <p class="ai-summary-meta">基于近 5 天 30 条候选情报 · k3 · 2026-12-19 11:18:45</p>
+            <p class="ai-summary-text">综合研判：本周期风险最高的是 Mitel MiCollab/MiVoice 系列漏洞，CISA 于 12 月 18 日将 CVE-2026-146868（危险文件类型任意上传）、CVE-2026-155112、CVE-2026-146859（OS 命令注入）、CVE-2026-146857（SQL 注入）、CVE-2026-155111、CVE-2026-155117 等 8 个漏洞一次性纳入 KEV，且设有 12 月 21 日的联邦修复期限，说明存在规模化在野利用与攻击链组合（文件上传+命令注入可直接拿 shell）。凡部署 MiCollab/MiVoice 的单位应立即升级至 MISA-2026-0015 对应修复版本，临时将管理接口与客户端服务从公网隔离，并排查 Web 目录异常文件与可疑进程。其次重点关注 CVE-2026-155756，R1Soft Server Backup/Continuity Backup Manager 代理认证使用可预测伪随机值导致未授权远程命令执行，备份系统一旦被控将直接危及灾备数据且常被勒索团伙用于破坏恢复能力，应立即升级并限制代理端口仅对可信网段开放。CVE-2026-154293（XStream RecordConverter 在 JDK 14+ 上绕过类型白名单反序列化）影响 1.4.19–1.4.21，Java 应用广泛使用 XStream，攻击者可通过特制 XML 加载任意类并触发利用链，应尽快升级到修复版本或避免反序列化不可信 XML。国产/国内相关产品方面，LinkPi ENC1 编码器的 CVE-2026-155912（未认证 OS 命令注入，CVSS 9.8）与 CVE-2026-155911（/link/relay.php 缺失认证）以及 Tozed（通则）ZLT X300 5G CPE 的 CVE-2026-147761（TR-069 守护进程命令注入）均针对国内厂商设备、利用门槛极低、无需认证即可远程执行命令，且此类边缘设备常暴露公网，须立即下线公网暴露、联系厂商获取固件修复。llama.cpp 的 CVE-2026-155920（反序列化越界读写、未认证远程利用）在本地大模型部署快速普及的背景下也值得 AI 基础设施团队优先处置。PoC/EXP 检索情况：在 GitHub、Exploit-DB、Sploitus 上未检索到上述 CVE 的公开 PoC 或 EXP 链接；Mitel 系列的在野利用证据见 CISA KEV 通报（cisa.gov/news-events/alerts/2026/12/18），其余仅有厂商或威胁情报平台描述，暂无公开利用代码，请勿依赖&quot;暂无 PoC&quot;而延迟修补。</p>
+            <p class="ai-summary-meta">基于近 5 天 30 条候选情报 · k3 · 2026-12-19 17:48:43</p>
         </section>
 
 
@@ -647,7 +647,7 @@
                 <span class="toggle-icon" aria-hidden="true"></span>
                 <span class="source-heading">
                     <span class="source-name" role="heading" aria-level="2">斗象漏洞情报中心</span>
-                    <span class="source-meta">最近更新 2026-12-19 08:38:32 · <span class="card-count" data-total="60">60 条</span></span>
+                    <span class="source-meta">最近更新 2026-12-19 09:44:30 · <span class="card-count" data-total="60">60 条</span></span>
                 </span>
             </button>
             <a class="source-more" href="https://vip.tophant.com/intellList" target="_blank" rel="noopener">访问来源 <span aria-hidden="true">→</span></a>
@@ -666,6 +666,22 @@
                         </tr>
                     </thead>
                     <tbody>
+                    <tr data-search="cve-2026-155756 r1soft server backup与continuity backup manager代理认证可预测伪随机值导致未授权远程命令执行漏洞 斗象漏洞情报中心 critical 严重" data-level="critical" data-ts="1797644670">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-155756</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-critical">严重</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-19T09:44:30">2026-12-19 09:44:30</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="R1Soft Server Backup与Continuity Backup Manager代理认证可预测伪随机值导致未授权远程命令执行漏洞">R1Soft Server Backup与Continuity Backup Manager代理认证可预测伪随机值导致未授权远程命令执行漏洞</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://vip.tophant.com/detail/2134136662333198336" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
+                    <tr data-search="cve-2026-155513 缺少授权导致的本地权限提升 斗象漏洞情报中心 high 高危" data-level="high" data-ts="1797642670">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-155513</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-19T09:11:10">2026-12-19 09:11:10</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="缺少授权导致的本地权限提升">缺少授权导致的本地权限提升</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://vip.tophant.com/detail/2134136662073151488" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
                     <tr data-search="cve-2026-150379 wsgidav: inapropriate use of cryptographically weak prng for token generation 斗象漏洞情报中心 medium 中危" data-level="medium" data-ts="1797640712">
                         <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-150379</span></td>
                         <td class="col-level" data-label="等级"><span class="badge badge-medium">中危</span></td>
@@ -1128,22 +1144,6 @@
                         <td class="col-time" data-label="披露时间"><time datetime="2026-12-19T06:12:40">2026-12-19 06:12:40</time><span class="badge-new">NEW</span></td>
                         <td class="col-title" data-label="标题" title="Gitea Debian package upload memory exhaustion">Gitea Debian package upload memory exhaustion</td>
                         <td class="col-link" data-label="详情"><a class="detail-link" href="https://vip.tophant.com/detail/2134093539133493248" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="cve-2026-151447 gitea npm package page memory exhaustion through unbounded readme 斗象漏洞情报中心" data-level="none" data-ts="1797631958">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-151447</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-none">—</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-19T06:12:38">2026-12-19 06:12:38</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="Gitea npm package page memory exhaustion through unbounded README">Gitea npm package page memory exhaustion through unbounded README</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://vip.tophant.com/detail/2134093538437238784" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="cve-2026-150502 gitea nuget v2 feed out-of-memory crash through dependency groups 斗象漏洞情报中心" data-level="none" data-ts="1797631956">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-150502</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-none">—</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-19T06:12:36">2026-12-19 06:12:36</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="Gitea NuGet v2 feed out-of-memory crash through dependency groups">Gitea NuGet v2 feed out-of-memory crash through dependency groups</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://vip.tophant.com/detail/2134093534981132288" target="_blank" rel="noopener noreferrer">查看</a></td>
                     </tr>
 
                     </tbody>
@@ -3465,7 +3465,7 @@
                 <span class="toggle-icon" aria-hidden="true"></span>
                 <span class="source-heading">
                     <span class="source-name" role="heading" aria-level="2">Sploitus</span>
-                    <span class="source-meta">最近更新 2026-12-18 · <span class="card-count" data-total="60">60 条</span></span>
+                    <span class="source-meta">最近更新 2026-12-19 · <span class="card-count" data-total="60">60 条</span></span>
                 </span>
             </button>
             <a class="source-more" href="https://sploitus.com/" target="_blank" rel="noopener">访问来源 <span aria-hidden="true">→</span></a>
@@ -3484,6 +3484,54 @@
                         </tr>
                     </thead>
                     <tbody>
+                    <tr data-search="android kernel exploit and kernelsu installer via shizuku sploitus" data-level="none" data-ts="1797609600">
+                        <td class="col-id" data-label="编号"><span class="cve-id">—</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-none">—</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-19T00:00:00">2026-12-19</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="Android kernel exploit and KernelSU installer via Shizuku">Android kernel exploit and KernelSU installer via Shizuku</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://github.com/evnrowa/vivo-x500-lpe" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
+                    <tr data-search="samsung sm-s9280 kernel exploit and kernelsu root deployment tool sploitus" data-level="none" data-ts="1797609600">
+                        <td class="col-id" data-label="编号"><span class="cve-id">—</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-none">—</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-19T00:00:00">2026-12-19</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="Samsung SM-S9280 Kernel Exploit and KernelSU Root Deployment Tool">Samsung SM-S9280 Kernel Exploit and KernelSU Root Deployment Tool</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://github.com/mense/S24U-99491-RootTimer" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
+                    <tr data-search="android kernel exploit and kernelsu module loader for cve-99235 sploitus" data-level="none" data-ts="1797609600">
+                        <td class="col-id" data-label="编号"><span class="cve-id">—</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-none">—</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-19T00:00:00">2026-12-19</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="Android Kernel Exploit and KernelSU Module Loader for CVE-99235">Android Kernel Exploit and KernelSU Module Loader for CVE-99235</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://github.com/xiaohainb666/cve-2026-99235-vivo6.12" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
+                    <tr data-search="android kernel exploit kit for kernelsu root via cve-99491 sploitus" data-level="none" data-ts="1797609600">
+                        <td class="col-id" data-label="编号"><span class="cve-id">—</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-none">—</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-19T00:00:00">2026-12-19</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="Android Kernel Exploit Kit for KernelSU Root via CVE-99491">Android Kernel Exploit Kit for KernelSU Root via CVE-99491</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://github.com/cv-superding/stepx-neo-temp-root" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
+                    <tr data-search="kernelsu root package with cve exploit and selinux policy tooling sploitus" data-level="none" data-ts="1797609600">
+                        <td class="col-id" data-label="编号"><span class="cve-id">—</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-none">—</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-19T00:00:00">2026-12-19</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="KernelSU root package with CVE exploit and SELinux policy tooling">KernelSU root package with CVE exploit and SELinux policy tooling</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://github.com/kknong/KernelSU-WLZ-AN00" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
+                    <tr data-search="nemesiis — iis asp.net web shell exploitation tool in python sploitus" data-level="none" data-ts="1797609600">
+                        <td class="col-id" data-label="编号"><span class="cve-id">—</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-none">—</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-19T00:00:00">2026-12-19</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="NemesIIS — IIS ASP.NET Web Shell Exploitation Tool in Python">NemesIIS — IIS ASP.NET Web Shell Exploitation Tool in Python</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://github.com/JustDanz/CVE-2026-142748" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
                     <tr data-search="cve-2019-17558 solr cve-2019-17558 velocity rce web shell deployer sploitus" data-level="none" data-ts="1797523200">
                         <td class="col-id" data-label="编号"><span class="cve-id">CVE-2019-17558</span></td>
                         <td class="col-level" data-label="等级"><span class="badge badge-none">—</span></td>
@@ -3836,6 +3884,22 @@
                         <td class="col-link" data-label="详情"><a class="detail-link" href="https://github.com/malachinum/SamTimerPrime" target="_blank" rel="noopener noreferrer">查看</a></td>
                     </tr>
 
+                    <tr data-search="cve-2026-9198 flowweaver langflow cve-2026-9198 rce exploit sploitus" data-level="none" data-ts="1797523200">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-9198</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-none">—</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-18T00:00:00">2026-12-18</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="FLOWWEAVER Langflow CVE-2026-9198 RCE Exploit">FLOWWEAVER Langflow CVE-2026-9198 RCE Exploit</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://github.com/araizcorp/CVE-2026-9198-FLOWWEAVER" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
+                    <tr data-search="mcpforge litellm rce exploit chain tool sploitus" data-level="none" data-ts="1797523200">
+                        <td class="col-id" data-label="编号"><span class="cve-id">—</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-none">—</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-18T00:00:00">2026-12-18</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="MCPFORGE LiteLLM RCE Exploit Chain Tool">MCPFORGE LiteLLM RCE Exploit Chain Tool</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://github.com/araizcorp/CVE-2026-42271-MCPFORGE" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
                     <tr data-search="dirty wrap ktls page-cache overwrite local privilege escalation exploit sploitus" data-level="none" data-ts="1797436800">
                         <td class="col-id" data-label="编号"><span class="cve-id">—</span></td>
                         <td class="col-level" data-label="等级"><span class="badge badge-none">—</span></td>
@@ -3898,70 +3962,6 @@
                         <td class="col-time" data-label="披露时间"><time datetime="2026-12-17T00:00:00">2026-12-17</time><span class="badge-new">NEW</span></td>
                         <td class="col-title" data-label="标题" title="GB18030 charset SQL injection proof of concept in PHP">GB18030 charset SQL injection proof of concept in PHP</td>
                         <td class="col-link" data-label="详情"><a class="detail-link" href="https://github.com/0xVyper/CVE-2026-151070-PoC" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="cve-2026-53362 android kernel exploit for cve-2026-53362 with automated profile derivation sploitus" data-level="none" data-ts="1797436800">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-53362</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-none">—</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-17T00:00:00">2026-12-17</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="Android kernel exploit for CVE-2026-53362 with automated profile derivation">Android kernel exploit for CVE-2026-53362 with automated profile derivation</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://github.com/matesz44/CVE-2026-53362" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="android temporary root tool using cve exploits and kernelsu sploitus" data-level="none" data-ts="1797436800">
-                        <td class="col-id" data-label="编号"><span class="cve-id">—</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-none">—</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-17T00:00:00">2026-12-17</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="Android temporary root tool using CVE exploits and KernelSU">Android temporary root tool using CVE exploits and KernelSU</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://github.com/fengnanrui/HenryRoot-Magic9" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="cve-2026-66066 kr2s exploit and rails lab for cve-2026-66066 sploitus" data-level="none" data-ts="1797436800">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-66066</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-none">—</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-17T00:00:00">2026-12-17</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="kr2s exploit and Rails lab for CVE-2026-66066">kr2s exploit and Rails lab for CVE-2026-66066</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://github.com/sweetpotatohack/CVE-2026-66066" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="wp2shell wordpress batch api exploit and sql injection tool sploitus" data-level="none" data-ts="1797436800">
-                        <td class="col-id" data-label="编号"><span class="cve-id">—</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-none">—</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-17T00:00:00">2026-12-17</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="wp2shell WordPress Batch API Exploit and SQL Injection Tool">wp2shell WordPress Batch API Exploit and SQL Injection Tool</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://github.com/sweetpotatohack/CVE-2026-63030" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="wp2shell wordpress batch api sql injection exploitation tool sploitus" data-level="none" data-ts="1797436800">
-                        <td class="col-id" data-label="编号"><span class="cve-id">—</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-none">—</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-17T00:00:00">2026-12-17</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="wp2shell WordPress Batch API SQL Injection Exploitation Tool">wp2shell WordPress Batch API SQL Injection Exploitation Tool</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://github.com/sweetpotatohack/CVE-2026-60137" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="cve-2026-142748 cve-2026-142748 iis asp.net rce exploit and lab setup sploitus" data-level="none" data-ts="1797436800">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-142748</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-none">—</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-17T00:00:00">2026-12-17</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="CVE-2026-142748 IIS ASP.NET RCE exploit and lab setup">CVE-2026-142748 IIS ASP.NET RCE exploit and lab setup</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://github.com/sweetpotatohack/CVE-2026-142748" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="cve-2026-145930 cve-2026-145930 ktls splice page cache modification poc sploitus" data-level="none" data-ts="1797436800">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-145930</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-none">—</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-17T00:00:00">2026-12-17</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="CVE-2026-145930 kTLS splice page cache modification PoC">CVE-2026-145930 kTLS splice page cache modification PoC</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://github.com/naeemarsalan/cve-2026-145930-dirtywrap-openshift" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="php2shell — php memory corruption exploit framework with profiles and labs sploitus" data-level="none" data-ts="1797436800">
-                        <td class="col-id" data-label="编号"><span class="cve-id">—</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-none">—</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-17T00:00:00">2026-12-17</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="PHP2Shell — PHP memory corruption exploit framework with profiles and labs">PHP2Shell — PHP memory corruption exploit framework with profiles and labs</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://github.com/sweetpotatohack/CVE-2026-109618" target="_blank" rel="noopener noreferrer">查看</a></td>
                     </tr>
 
                     </tbody>
@@ -6363,7 +6363,7 @@
                 <span class="toggle-icon" aria-hidden="true"></span>
                 <span class="source-heading">
                     <span class="source-name" role="heading" aria-level="2">Red Hat</span>
-                    <span class="source-meta">最近更新 2026-12-19 01:57:16 · <span class="card-count" data-total="60">60 条</span></span>
+                    <span class="source-meta">最近更新 2026-12-19 04:23:34 · <span class="card-count" data-total="60">60 条</span></span>
                 </span>
             </button>
             <a class="source-more" href="https://access.redhat.com/" target="_blank" rel="noopener">访问来源 <span aria-hidden="true">→</span></a>
@@ -6382,6 +6382,22 @@
                         </tr>
                     </thead>
                     <tbody>
+                    <tr data-search="cve-2026-155333 vim: vim: arbitrary code execution via crafted directory names during filetype detection red hat high 高危" data-level="high" data-ts="1797625414">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-155333</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-19T04:23:34">2026-12-19 04:23:34</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="vim: vim: Arbitrary code execution via crafted directory names during filetype detection">vim: vim: Arbitrary code execution via crafted directory names during filetype detection</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://access.redhat.com/security/cve/CVE-2026-155333" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
+                    <tr data-search="cve-2026-155799 dogtag-pki: pki-core: redhat-pki: missing authorization on tps change-status rest endpoints due to fail-open acl filter red hat medium 中危" data-level="medium" data-ts="1797621753">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-155799</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-medium">中危</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-19T03:22:33">2026-12-19 03:22:33</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="dogtag-pki: pki-core: redhat-pki: Missing authorization on TPS change-status REST endpoints due to fail-open ACL filter">dogtag-pki: pki-core: redhat-pki: Missing authorization on TPS change-status REST endpoints due to fail-open ACL filter</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://access.redhat.com/security/cve/CVE-2026-155799" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
                     <tr data-search="cve-2026-13085 packagekit: packagekit: classic dnf upgradesystem distro_id path traversal allows local privilege escalation red hat high 高危" data-level="high" data-ts="1797616636">
                         <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-13085</span></td>
                         <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
@@ -6846,22 +6862,6 @@
                         <td class="col-link" data-label="详情"><a class="detail-link" href="https://access.redhat.com/security/cve/CVE-2026-151112" target="_blank" rel="noopener noreferrer">查看</a></td>
                     </tr>
 
-                    <tr data-search="cve-2026-150728 php: php: information disclosure via session id directory traversal red hat low 低危" data-level="low" data-ts="1797517071">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-150728</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-low">低危</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-17T22:17:51">2026-12-17 22:17:51</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="php: PHP: Information disclosure via session ID directory traversal">php: PHP: Information disclosure via session ID directory traversal</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://access.redhat.com/security/cve/CVE-2026-150728" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="cve-2026-150690 php: php: denial of service via concurrency issue in opcache red hat medium 中危" data-level="medium" data-ts="1797517054">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-150690</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-medium">中危</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-17T22:17:34">2026-12-17 22:17:34</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="php: php: Denial of Service via concurrency issue in OPcache">php: php: Denial of Service via concurrency issue in OPcache</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://access.redhat.com/security/cve/CVE-2026-150690" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
                     </tbody>
                 </table>
             </div>
@@ -6874,7 +6874,7 @@
                 <span class="toggle-icon" aria-hidden="true"></span>
                 <span class="source-heading">
                     <span class="source-name" role="heading" aria-level="2">Microsoft MSRC</span>
-                    <span class="source-meta">最近更新 2026-12-18 16:00:00 · <span class="card-count" data-total="60">60 条</span></span>
+                    <span class="source-meta">最近更新 2026-12-19 09:20:08 · <span class="card-count" data-total="60">60 条</span></span>
                 </span>
             </button>
             <a class="source-more" href="https://msrc.microsoft.com/update-guide/" target="_blank" rel="noopener">访问来源 <span aria-hidden="true">→</span></a>
@@ -6893,484 +6893,484 @@
                         </tr>
                     </thead>
                     <tbody>
-                    <tr data-search="cve-2026-153331 chromium cve-2026-153331: out of bounds write in v8 in google chrome microsoft msrc high 高危" data-level="high" data-ts="1797580800">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-153331</span></td>
+                    <tr data-search="cve-2026-147137 privilege escalation in the request handling component microsoft msrc high 高危" data-level="high" data-ts="1797643208">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-147137</span></td>
                         <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-18T16:00:00">2026-12-18 16:00:00</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="Chromium CVE-2026-153331: Out of bounds write in V8 in Google Chrome">Chromium CVE-2026-153331: Out of bounds write in V8 in Google Chrome</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153331" target="_blank" rel="noopener noreferrer">查看</a></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-19T09:20:08">2026-12-19 09:20:08</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="Privilege escalation in the Request Handling component">Privilege escalation in the Request Handling component</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147137" target="_blank" rel="noopener noreferrer">查看</a></td>
                     </tr>
 
-                    <tr data-search="cve-2026-153330 chromium cve-2026-153330: ui misrepresentation in autofill in google chrome microsoft msrc low 低危" data-level="low" data-ts="1797580800">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-153330</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-low">低危</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-18T16:00:00">2026-12-18 16:00:00</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="Chromium CVE-2026-153330: UI misrepresentation in Autofill in Google Chrome">Chromium CVE-2026-153330: UI misrepresentation in Autofill in Google Chrome</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153330" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="cve-2026-153329 chromium cve-2026-153329: improper state validation in filesystem in google chrome microsoft msrc high 高危" data-level="high" data-ts="1797580800">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-153329</span></td>
+                    <tr data-search="cve-2026-147136 frame poisoning due to invalid pointer in the layout component microsoft msrc high 高危" data-level="high" data-ts="1797643201">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-147136</span></td>
                         <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-18T16:00:00">2026-12-18 16:00:00</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="Chromium CVE-2026-153329: Improper state validation in FileSystem in Google Chrome">Chromium CVE-2026-153329: Improper state validation in FileSystem in Google Chrome</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153329" target="_blank" rel="noopener noreferrer">查看</a></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-19T09:20:01">2026-12-19 09:20:01</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="Frame poisoning due to invalid pointer in the Layout component">Frame poisoning due to invalid pointer in the Layout component</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147136" target="_blank" rel="noopener noreferrer">查看</a></td>
                     </tr>
 
-                    <tr data-search="cve-2026-153328 chromium cve-2026-153328: use after free in omnibox in google chrome microsoft msrc high 高危" data-level="high" data-ts="1797580800">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-153328</span></td>
+                    <tr data-search="cve-2026-147135 frame poisoning in the layout: flexbox component microsoft msrc high 高危" data-level="high" data-ts="1797643176">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-147135</span></td>
                         <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-18T16:00:00">2026-12-18 16:00:00</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="Chromium CVE-2026-153328: Use after free in Omnibox in Google Chrome">Chromium CVE-2026-153328: Use after free in Omnibox in Google Chrome</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153328" target="_blank" rel="noopener noreferrer">查看</a></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-19T09:19:36">2026-12-19 09:19:36</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="Frame poisoning in the Layout: Flexbox component">Frame poisoning in the Layout: Flexbox component</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147135" target="_blank" rel="noopener noreferrer">查看</a></td>
                     </tr>
 
-                    <tr data-search="cve-2026-153327 chromium cve-2026-153327: concurrent execution using shared resource with improper synchronization in webcodecs in google chrome microsoft msrc high 高危" data-level="high" data-ts="1797580800">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-153327</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-18T16:00:00">2026-12-18 16:00:00</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="Chromium CVE-2026-153327: Concurrent execution using shared resource with improper synchronization in WebCodecs in Google Chrome">Chromium CVE-2026-153327: Concurrent execution using shared resource with improper synchronization in WebCodecs in…</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153327" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="cve-2026-153326 chromium cve-2026-153326: use after free in sidepanel in google chrome microsoft msrc high 高危" data-level="high" data-ts="1797580800">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-153326</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-18T16:00:00">2026-12-18 16:00:00</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="Chromium CVE-2026-153326: Use after free in SidePanel in Google Chrome">Chromium CVE-2026-153326: Use after free in SidePanel in Google Chrome</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153326" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="cve-2026-153325 chromium cve-2026-153325: use after free in css in google chrome microsoft msrc high 高危" data-level="high" data-ts="1797580800">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-153325</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-18T16:00:00">2026-12-18 16:00:00</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="Chromium CVE-2026-153325: Use after free in CSS in Google Chrome">Chromium CVE-2026-153325: Use after free in CSS in Google Chrome</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153325" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="cve-2026-153323 chromium cve-2026-153323: use after free in fieldset in google chrome microsoft msrc high 高危" data-level="high" data-ts="1797580800">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-153323</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-18T16:00:00">2026-12-18 16:00:00</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="Chromium CVE-2026-153323: Use after free in Fieldset in Google Chrome">Chromium CVE-2026-153323: Use after free in Fieldset in Google Chrome</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153323" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="cve-2026-153322 chromium cve-2026-153322: use after free in bluetooth in google chrome microsoft msrc high 高危" data-level="high" data-ts="1797580800">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-153322</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-18T16:00:00">2026-12-18 16:00:00</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="Chromium CVE-2026-153322: Use after free in Bluetooth in Google Chrome">Chromium CVE-2026-153322: Use after free in Bluetooth in Google Chrome</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153322" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="cve-2026-153321 chromium cve-2026-153321: use after free in workers in google chrome microsoft msrc high 高危" data-level="high" data-ts="1797580800">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-153321</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-18T16:00:00">2026-12-18 16:00:00</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="Chromium CVE-2026-153321: Use after free in Workers in Google Chrome">Chromium CVE-2026-153321: Use after free in Workers in Google Chrome</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153321" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="cve-2026-153320 chromium cve-2026-153320: use after free in layout in google chrome microsoft msrc high 高危" data-level="high" data-ts="1797580800">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-153320</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-18T16:00:00">2026-12-18 16:00:00</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="Chromium CVE-2026-153320: Use after free in Layout in Google Chrome">Chromium CVE-2026-153320: Use after free in Layout in Google Chrome</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153320" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="cve-2026-153319 chromium cve-2026-153319: missing authorization in navigation in google chrome microsoft msrc high 高危" data-level="high" data-ts="1797580800">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-153319</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-18T16:00:00">2026-12-18 16:00:00</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="Chromium CVE-2026-153319: Missing authorization in Navigation in Google Chrome">Chromium CVE-2026-153319: Missing authorization in Navigation in Google Chrome</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153319" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="cve-2026-153318 chromium cve-2026-153318: use after free in optimizationguide in google chrome microsoft msrc high 高危" data-level="high" data-ts="1797580800">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-153318</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-18T16:00:00">2026-12-18 16:00:00</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="Chromium CVE-2026-153318: Use after free in OptimizationGuide in Google Chrome">Chromium CVE-2026-153318: Use after free in OptimizationGuide in Google Chrome</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153318" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="cve-2026-153317 chromium cve-2026-153317: uninitialized resource in skia in google chrome microsoft msrc high 高危" data-level="high" data-ts="1797580800">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-153317</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-18T16:00:00">2026-12-18 16:00:00</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="Chromium CVE-2026-153317: Uninitialized resource in Skia in Google Chrome">Chromium CVE-2026-153317: Uninitialized resource in Skia in Google Chrome</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153317" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="cve-2026-153316 chromium cve-2026-153316: use after free in pageinfo in google chrome microsoft msrc high 高危" data-level="high" data-ts="1797580800">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-153316</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-18T16:00:00">2026-12-18 16:00:00</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="Chromium CVE-2026-153316: Use after free in PageInfo in Google Chrome">Chromium CVE-2026-153316: Use after free in PageInfo in Google Chrome</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153316" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="cve-2026-153315 chromium cve-2026-153315: use after free in paint in google chrome microsoft msrc critical 严重" data-level="critical" data-ts="1797580800">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-153315</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-critical">严重</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-18T16:00:00">2026-12-18 16:00:00</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="Chromium CVE-2026-153315: Use after free in Paint in Google Chrome">Chromium CVE-2026-153315: Use after free in Paint in Google Chrome</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153315" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="cve-2026-153314 chromium cve-2026-153314: use after free in mediacapture in google chrome microsoft msrc high 高危" data-level="high" data-ts="1797580800">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-153314</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-18T16:00:00">2026-12-18 16:00:00</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="Chromium CVE-2026-153314: Use after free in MediaCapture in Google Chrome">Chromium CVE-2026-153314: Use after free in MediaCapture in Google Chrome</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153314" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="cve-2026-153313 chromium cve-2026-153313: incorrect authorization in media in google chrome microsoft msrc high 高危" data-level="high" data-ts="1797580800">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-153313</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-18T16:00:00">2026-12-18 16:00:00</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="Chromium CVE-2026-153313: Incorrect authorization in Media in Google Chrome">Chromium CVE-2026-153313: Incorrect authorization in Media in Google Chrome</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153313" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="cve-2026-153312 chromium cve-2026-153312: information leak in loader in google chrome microsoft msrc high 高危" data-level="high" data-ts="1797580800">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-153312</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-18T16:00:00">2026-12-18 16:00:00</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="Chromium CVE-2026-153312: Information leak in Loader in Google Chrome">Chromium CVE-2026-153312: Information leak in Loader in Google Chrome</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153312" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="cve-2026-153311 chromium cve-2026-153311: information leak in paint in google chrome microsoft msrc high 高危" data-level="high" data-ts="1797580800">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-153311</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-18T16:00:00">2026-12-18 16:00:00</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="Chromium CVE-2026-153311: Information leak in Paint in Google Chrome">Chromium CVE-2026-153311: Information leak in Paint in Google Chrome</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153311" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="cve-2026-153310 chromium cve-2026-153310: incorrect authorization in cache in google chrome microsoft msrc high 高危" data-level="high" data-ts="1797580800">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-153310</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-18T16:00:00">2026-12-18 16:00:00</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="Chromium CVE-2026-153310: Incorrect authorization in Cache in Google Chrome">Chromium CVE-2026-153310: Incorrect authorization in Cache in Google Chrome</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153310" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="cve-2026-153309 chromium cve-2026-153309: ui misrepresentation in payments in google chrome microsoft msrc high 高危" data-level="high" data-ts="1797580800">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-153309</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-18T16:00:00">2026-12-18 16:00:00</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="Chromium CVE-2026-153309: UI misrepresentation in Payments in Google Chrome">Chromium CVE-2026-153309: UI misrepresentation in Payments in Google Chrome</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153309" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="cve-2026-153308 chromium cve-2026-153308: buffer overflow in threadpool in google chrome microsoft msrc high 高危" data-level="high" data-ts="1797580800">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-153308</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-18T16:00:00">2026-12-18 16:00:00</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="Chromium CVE-2026-153308: Buffer overflow in ThreadPool in Google Chrome">Chromium CVE-2026-153308: Buffer overflow in ThreadPool in Google Chrome</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153308" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="cve-2026-153307 chromium cve-2026-153307: incorrect authorization in paint in google chrome microsoft msrc high 高危" data-level="high" data-ts="1797580800">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-153307</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-18T16:00:00">2026-12-18 16:00:00</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="Chromium CVE-2026-153307: Incorrect authorization in Paint in Google Chrome">Chromium CVE-2026-153307: Incorrect authorization in Paint in Google Chrome</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153307" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="cve-2026-153306 chromium cve-2026-153306: use after free in loader in google chrome microsoft msrc high 高危" data-level="high" data-ts="1797580800">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-153306</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-18T16:00:00">2026-12-18 16:00:00</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="Chromium CVE-2026-153306: Use after free in Loader in Google Chrome">Chromium CVE-2026-153306: Use after free in Loader in Google Chrome</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153306" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="cve-2026-153305 chromium cve-2026-153305: out of bounds read in skia in google chrome microsoft msrc high 高危" data-level="high" data-ts="1797580800">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-153305</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-18T16:00:00">2026-12-18 16:00:00</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="Chromium CVE-2026-153305: Out of bounds read in Skia in Google Chrome">Chromium CVE-2026-153305: Out of bounds read in Skia in Google Chrome</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153305" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="cve-2026-153303 chromium cve-2026-153303: use after free in mediastream in google chrome microsoft msrc high 高危" data-level="high" data-ts="1797580800">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-153303</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-18T16:00:00">2026-12-18 16:00:00</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="Chromium CVE-2026-153303: Use after free in MediaStream in Google Chrome">Chromium CVE-2026-153303: Use after free in MediaStream in Google Chrome</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153303" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="cve-2026-153302 chromium cve-2026-153302: incorrect authorization in siteisolation in google chrome microsoft msrc high 高危" data-level="high" data-ts="1797580800">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-153302</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-18T16:00:00">2026-12-18 16:00:00</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="Chromium CVE-2026-153302: Incorrect authorization in SiteIsolation in Google Chrome">Chromium CVE-2026-153302: Incorrect authorization in SiteIsolation in Google Chrome</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153302" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="cve-2026-153301 chromium cve-2026-153301: type confusion in v8 in google chrome microsoft msrc high 高危" data-level="high" data-ts="1797580800">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-153301</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-18T16:00:00">2026-12-18 16:00:00</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="Chromium CVE-2026-153301: Type confusion in V8 in Google Chrome">Chromium CVE-2026-153301: Type confusion in V8 in Google Chrome</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153301" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="cve-2026-153300 chromium cve-2026-153300: use after free in appmanifest in google chrome microsoft msrc high 高危" data-level="high" data-ts="1797580800">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-153300</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-18T16:00:00">2026-12-18 16:00:00</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="Chromium CVE-2026-153300: Use after free in AppManifest in Google Chrome">Chromium CVE-2026-153300: Use after free in AppManifest in Google Chrome</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153300" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="cve-2026-153298 chromium cve-2026-153298: incorrect reference resolution in optimizationguide in google chrome on on mac microsoft msrc high 高危" data-level="high" data-ts="1797580800">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-153298</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-18T16:00:00">2026-12-18 16:00:00</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="Chromium CVE-2026-153298: Incorrect reference resolution in OptimizationGuide in Google Chrome on on Mac">Chromium CVE-2026-153298: Incorrect reference resolution in OptimizationGuide in Google Chrome on on Mac</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153298" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="cve-2026-153297 chromium cve-2026-153297: buffer overflow in tint in google chrome microsoft msrc high 高危" data-level="high" data-ts="1797580800">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-153297</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-18T16:00:00">2026-12-18 16:00:00</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="Chromium CVE-2026-153297: Buffer overflow in Tint in Google Chrome">Chromium CVE-2026-153297: Buffer overflow in Tint in Google Chrome</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153297" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="cve-2026-153296 chromium cve-2026-153296: use after free in navigation in google chrome microsoft msrc high 高危" data-level="high" data-ts="1797580800">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-153296</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-18T16:00:00">2026-12-18 16:00:00</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="Chromium CVE-2026-153296: Use after free in Navigation in Google Chrome">Chromium CVE-2026-153296: Use after free in Navigation in Google Chrome</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153296" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="cve-2026-153295 chromium cve-2026-153295: type confusion in v8 in google chrome microsoft msrc medium 中危" data-level="medium" data-ts="1797580800">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-153295</span></td>
+                    <tr data-search="cve-2026-147134 other issue in the css parsing and computation component microsoft msrc medium 中危" data-level="medium" data-ts="1797643171">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-147134</span></td>
                         <td class="col-level" data-label="等级"><span class="badge badge-medium">中危</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-18T16:00:00">2026-12-18 16:00:00</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="Chromium CVE-2026-153295: Type confusion in V8 in Google Chrome">Chromium CVE-2026-153295: Type confusion in V8 in Google Chrome</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153295" target="_blank" rel="noopener noreferrer">查看</a></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-19T09:19:31">2026-12-19 09:19:31</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="Other issue in the CSS Parsing and Computation component">Other issue in the CSS Parsing and Computation component</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147134" target="_blank" rel="noopener noreferrer">查看</a></td>
                     </tr>
 
-                    <tr data-search="cve-2026-153294 chromium cve-2026-153294: memory corruption in shapedetection in google chrome microsoft msrc high 高危" data-level="high" data-ts="1797580800">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-153294</span></td>
+                    <tr data-search="cve-2026-147133 mitigation bypass in the dom: security component microsoft msrc high 高危" data-level="high" data-ts="1797643165">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-147133</span></td>
                         <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-18T16:00:00">2026-12-18 16:00:00</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="Chromium CVE-2026-153294: Memory corruption in ShapeDetection in Google Chrome">Chromium CVE-2026-153294: Memory corruption in ShapeDetection in Google Chrome</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153294" target="_blank" rel="noopener noreferrer">查看</a></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-19T09:19:25">2026-12-19 09:19:25</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="Mitigation bypass in the DOM: Security component">Mitigation bypass in the DOM: Security component</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147133" target="_blank" rel="noopener noreferrer">查看</a></td>
                     </tr>
 
-                    <tr data-search="cve-2026-153293 chromium cve-2026-153293: incomplete cleanup in guestview in google chrome microsoft msrc medium 中危" data-level="medium" data-ts="1797580800">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-153293</span></td>
+                    <tr data-search="cve-2026-147132 mitigation bypass in the dom: networking component microsoft msrc high 高危" data-level="high" data-ts="1797643159">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-147132</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-19T09:19:19">2026-12-19 09:19:19</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="Mitigation bypass in the DOM: Networking component">Mitigation bypass in the DOM: Networking component</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147132" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
+                    <tr data-search="cve-2026-147131 mitigation bypass in the dom: core &amp; html component microsoft msrc critical 严重" data-level="critical" data-ts="1797643132">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-147131</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-critical">严重</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-19T09:18:52">2026-12-19 09:18:52</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="Mitigation bypass in the DOM: Core &amp; HTML component">Mitigation bypass in the DOM: Core &amp; HTML component</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147131" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
+                    <tr data-search="cve-2026-147130 mitigation bypass in the css parsing and computation component microsoft msrc critical 严重" data-level="critical" data-ts="1797643125">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-147130</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-critical">严重</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-19T09:18:45">2026-12-19 09:18:45</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="Mitigation bypass in the CSS Parsing and Computation component">Mitigation bypass in the CSS Parsing and Computation component</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147130" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
+                    <tr data-search="cve-2026-147129 other issue in the dom: credential management component microsoft msrc high 高危" data-level="high" data-ts="1797643120">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-147129</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-19T09:18:40">2026-12-19 09:18:40</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="Other issue in the DOM: Credential Management component">Other issue in the DOM: Credential Management component</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147129" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
+                    <tr data-search="cve-2026-147128 information disclosure in the dom: push subscriptions component microsoft msrc medium 中危" data-level="medium" data-ts="1797643114">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-147128</span></td>
                         <td class="col-level" data-label="等级"><span class="badge badge-medium">中危</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-18T16:00:00">2026-12-18 16:00:00</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="Chromium CVE-2026-153293: Incomplete cleanup in GuestView in Google Chrome">Chromium CVE-2026-153293: Incomplete cleanup in GuestView in Google Chrome</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153293" target="_blank" rel="noopener noreferrer">查看</a></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-19T09:18:34">2026-12-19 09:18:34</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="Information disclosure in the DOM: Push Subscriptions component">Information disclosure in the DOM: Push Subscriptions component</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147128" target="_blank" rel="noopener noreferrer">查看</a></td>
                     </tr>
 
-                    <tr data-search="cve-2026-153292 chromium cve-2026-153292: use after free in canvas in google chrome microsoft msrc high 高危" data-level="high" data-ts="1797580800">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-153292</span></td>
+                    <tr data-search="cve-2026-147125 incorrect boundary conditions in the web audio component microsoft msrc high 高危" data-level="high" data-ts="1797643108">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-147125</span></td>
                         <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-18T16:00:00">2026-12-18 16:00:00</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="Chromium CVE-2026-153292: Use after free in Canvas in Google Chrome">Chromium CVE-2026-153292: Use after free in Canvas in Google Chrome</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153292" target="_blank" rel="noopener noreferrer">查看</a></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-19T09:18:28">2026-12-19 09:18:28</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="Incorrect boundary conditions in the Web Audio component">Incorrect boundary conditions in the Web Audio component</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147125" target="_blank" rel="noopener noreferrer">查看</a></td>
                     </tr>
 
-                    <tr data-search="cve-2026-153291 chromium cve-2026-153291: use after free in pictureinpicture in google chrome microsoft msrc high 高危" data-level="high" data-ts="1797580800">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-153291</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-18T16:00:00">2026-12-18 16:00:00</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="Chromium CVE-2026-153291: Use after free in PictureInPicture in Google Chrome">Chromium CVE-2026-153291: Use after free in PictureInPicture in Google Chrome</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153291" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="cve-2026-153290 chromium cve-2026-153290: uninitialized resource in dawn in google chrome microsoft msrc high 高危" data-level="high" data-ts="1797580800">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-153290</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-18T16:00:00">2026-12-18 16:00:00</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="Chromium CVE-2026-153290: Uninitialized resource in Dawn in Google Chrome">Chromium CVE-2026-153290: Uninitialized resource in Dawn in Google Chrome</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153290" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="cve-2026-153289 chromium cve-2026-153289: out of bounds write in v8 in google chrome microsoft msrc high 高危" data-level="high" data-ts="1797580800">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-153289</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-18T16:00:00">2026-12-18 16:00:00</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="Chromium CVE-2026-153289: Out of bounds write in V8 in Google Chrome">Chromium CVE-2026-153289: Out of bounds write in V8 in Google Chrome</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153289" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="cve-2026-153287 chromium cve-2026-153287: use after free in serviceworker in google chrome microsoft msrc high 高危" data-level="high" data-ts="1797580800">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-153287</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-18T16:00:00">2026-12-18 16:00:00</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="Chromium CVE-2026-153287: Use after free in ServiceWorker in Google Chrome">Chromium CVE-2026-153287: Use after free in ServiceWorker in Google Chrome</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153287" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="cve-2026-153286 chromium cve-2026-153286: use after free in accessibility in google chrome microsoft msrc high 高危" data-level="high" data-ts="1797580800">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-153286</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-18T16:00:00">2026-12-18 16:00:00</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="Chromium CVE-2026-153286: Use after free in Accessibility in Google Chrome">Chromium CVE-2026-153286: Use after free in Accessibility in Google Chrome</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153286" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="cve-2026-153285 chromium cve-2026-153285: use after free in navigation in google chrome microsoft msrc critical 严重" data-level="critical" data-ts="1797580800">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-153285</span></td>
+                    <tr data-search="cve-2026-147124 mitigation bypass in the dom: web authentication component microsoft msrc critical 严重" data-level="critical" data-ts="1797643101">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-147124</span></td>
                         <td class="col-level" data-label="等级"><span class="badge badge-critical">严重</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-18T16:00:00">2026-12-18 16:00:00</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="Chromium CVE-2026-153285: Use after free in Navigation in Google Chrome">Chromium CVE-2026-153285: Use after free in Navigation in Google Chrome</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153285" target="_blank" rel="noopener noreferrer">查看</a></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-19T09:18:21">2026-12-19 09:18:21</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="Mitigation bypass in the DOM: Web Authentication component">Mitigation bypass in the DOM: Web Authentication component</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147124" target="_blank" rel="noopener noreferrer">查看</a></td>
                     </tr>
 
-                    <tr data-search="cve-2026-153284 chromium cve-2026-153284: use after free in siteisolation in google chrome microsoft msrc critical 严重" data-level="critical" data-ts="1797580800">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-153284</span></td>
+                    <tr data-search="cve-2026-147123 mitigation bypass in the dom: networking component microsoft msrc critical 严重" data-level="critical" data-ts="1797643094">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-147123</span></td>
                         <td class="col-level" data-label="等级"><span class="badge badge-critical">严重</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-18T16:00:00">2026-12-18 16:00:00</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="Chromium CVE-2026-153284: Use after free in SiteIsolation in Google Chrome">Chromium CVE-2026-153284: Use after free in SiteIsolation in Google Chrome</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153284" target="_blank" rel="noopener noreferrer">查看</a></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-19T09:18:14">2026-12-19 09:18:14</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="Mitigation bypass in the DOM: Networking component">Mitigation bypass in the DOM: Networking component</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147123" target="_blank" rel="noopener noreferrer">查看</a></td>
                     </tr>
 
-                    <tr data-search="cve-2026-153283 chromium cve-2026-153283: use after free in autofill in google chrome microsoft msrc high 高危" data-level="high" data-ts="1797580800">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-153283</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-18T16:00:00">2026-12-18 16:00:00</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="Chromium CVE-2026-153283: Use after free in Autofill in Google Chrome">Chromium CVE-2026-153283: Use after free in Autofill in Google Chrome</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153283" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="cve-2026-153282 chromium cve-2026-153282: use after free in media in google chrome microsoft msrc high 高危" data-level="high" data-ts="1797580800">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-153282</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-18T16:00:00">2026-12-18 16:00:00</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="Chromium CVE-2026-153282: Use after free in Media in Google Chrome">Chromium CVE-2026-153282: Use after free in Media in Google Chrome</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153282" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="cve-2026-153281 chromium cve-2026-153281: use after free in navigation in google chrome microsoft msrc critical 严重" data-level="critical" data-ts="1797580800">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-153281</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-critical">严重</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-18T16:00:00">2026-12-18 16:00:00</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="Chromium CVE-2026-153281: Use after free in Navigation in Google Chrome">Chromium CVE-2026-153281: Use after free in Navigation in Google Chrome</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153281" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="cve-2026-153280 chromium cve-2026-153280: use after free in bfcache in google chrome microsoft msrc critical 严重" data-level="critical" data-ts="1797580800">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-153280</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-critical">严重</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-18T16:00:00">2026-12-18 16:00:00</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="Chromium CVE-2026-153280: Use after free in BFCache in Google Chrome">Chromium CVE-2026-153280: Use after free in BFCache in Google Chrome</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153280" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="cve-2026-153279 chromium cve-2026-153279: use after free in input in google chrome microsoft msrc high 高危" data-level="high" data-ts="1797580800">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-153279</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-18T16:00:00">2026-12-18 16:00:00</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="Chromium CVE-2026-153279: Use after free in Input in Google Chrome">Chromium CVE-2026-153279: Use after free in Input in Google Chrome</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153279" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="cve-2026-153278 chromium cve-2026-153278: use after free in webcodecs in google chrome microsoft msrc high 高危" data-level="high" data-ts="1797580800">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-153278</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-18T16:00:00">2026-12-18 16:00:00</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="Chromium CVE-2026-153278: Use after free in WebCodecs in Google Chrome">Chromium CVE-2026-153278: Use after free in WebCodecs in Google Chrome</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153278" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="cve-2026-153275 chromium cve-2026-153275: use after free in editing in google chrome microsoft msrc high 高危" data-level="high" data-ts="1797580800">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-153275</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-18T16:00:00">2026-12-18 16:00:00</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="Chromium CVE-2026-153275: Use after free in Editing in Google Chrome">Chromium CVE-2026-153275: Use after free in Editing in Google Chrome</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153275" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="cve-2026-153274 chromium cve-2026-153274: use after free in input in google chrome microsoft msrc high 高危" data-level="high" data-ts="1797580800">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-153274</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-18T16:00:00">2026-12-18 16:00:00</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="Chromium CVE-2026-153274: Use after free in Input in Google Chrome">Chromium CVE-2026-153274: Use after free in Input in Google Chrome</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153274" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="cve-2026-153273 chromium cve-2026-153273: use after free in selection in google chrome microsoft msrc high 高危" data-level="high" data-ts="1797580800">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-153273</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-18T16:00:00">2026-12-18 16:00:00</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="Chromium CVE-2026-153273: Use after free in Selection in Google Chrome">Chromium CVE-2026-153273: Use after free in Selection in Google Chrome</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153273" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="cve-2026-153272 chromium cve-2026-153272: incorrect authorization in pdf in google chrome microsoft msrc high 高危" data-level="high" data-ts="1797580800">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-153272</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-18T16:00:00">2026-12-18 16:00:00</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="Chromium CVE-2026-153272: Incorrect authorization in PDF in Google Chrome">Chromium CVE-2026-153272: Incorrect authorization in PDF in Google Chrome</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153272" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="cve-2026-153271 chromium cve-2026-153271: use after free in sessions in google chrome microsoft msrc medium 中危" data-level="medium" data-ts="1797580800">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-153271</span></td>
+                    <tr data-search="cve-2026-147122 information disclosure in the networking: cookies component microsoft msrc medium 中危" data-level="medium" data-ts="1797643087">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-147122</span></td>
                         <td class="col-level" data-label="等级"><span class="badge badge-medium">中危</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-18T16:00:00">2026-12-18 16:00:00</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="Chromium CVE-2026-153271: Use after free in Sessions in Google Chrome">Chromium CVE-2026-153271: Use after free in Sessions in Google Chrome</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153271" target="_blank" rel="noopener noreferrer">查看</a></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-19T09:18:07">2026-12-19 09:18:07</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="Information disclosure in the Networking: Cookies component">Information disclosure in the Networking: Cookies component</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147122" target="_blank" rel="noopener noreferrer">查看</a></td>
                     </tr>
 
-                    <tr data-search="cve-2026-153270 chromium cve-2026-153270: use after free in svg in google chrome microsoft msrc critical 严重" data-level="critical" data-ts="1797580800">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-153270</span></td>
+                    <tr data-search="cve-2026-147121 mitigation bypass in the dom: web authentication component microsoft msrc critical 严重" data-level="critical" data-ts="1797643080">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-147121</span></td>
                         <td class="col-level" data-label="等级"><span class="badge badge-critical">严重</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-18T16:00:00">2026-12-18 16:00:00</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="Chromium CVE-2026-153270: Use after free in SVG in Google Chrome">Chromium CVE-2026-153270: Use after free in SVG in Google Chrome</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153270" target="_blank" rel="noopener noreferrer">查看</a></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-19T09:18:00">2026-12-19 09:18:00</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="Mitigation bypass in the DOM: Web Authentication component">Mitigation bypass in the DOM: Web Authentication component</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147121" target="_blank" rel="noopener noreferrer">查看</a></td>
                     </tr>
 
-                    <tr data-search="cve-2026-153269 chromium cve-2026-153269: use after free in workers in google chrome microsoft msrc high 高危" data-level="high" data-ts="1797580800">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-153269</span></td>
+                    <tr data-search="cve-2026-147120 frame poisoning in the layout: ruby component microsoft msrc high 高危" data-level="high" data-ts="1797643072">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-147120</span></td>
                         <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-18T16:00:00">2026-12-18 16:00:00</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="Chromium CVE-2026-153269: Use after free in Workers in Google Chrome">Chromium CVE-2026-153269: Use after free in Workers in Google Chrome</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153269" target="_blank" rel="noopener noreferrer">查看</a></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-19T09:17:52">2026-12-19 09:17:52</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="Frame poisoning in the Layout: Ruby component">Frame poisoning in the Layout: Ruby component</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147120" target="_blank" rel="noopener noreferrer">查看</a></td>
                     </tr>
 
-                    <tr data-search="cve-2026-153268 chromium cve-2026-153268: use after free in network in google chrome microsoft msrc critical 严重" data-level="critical" data-ts="1797580800">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-153268</span></td>
+                    <tr data-search="cve-2026-147119 invalid pointer in the javascript engine component microsoft msrc high 高危" data-level="high" data-ts="1797643067">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-147119</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-19T09:17:47">2026-12-19 09:17:47</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="Invalid pointer in the JavaScript Engine component">Invalid pointer in the JavaScript Engine component</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147119" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
+                    <tr data-search="cve-2026-147118 use-after-free in the css parsing and computation component microsoft msrc high 高危" data-level="high" data-ts="1797643060">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-147118</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-19T09:17:40">2026-12-19 09:17:40</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="Use-after-free in the CSS Parsing and Computation component">Use-after-free in the CSS Parsing and Computation component</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147118" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
+                    <tr data-search="cve-2026-147117 site isolation issue in the graphics: webrender component microsoft msrc high 高危" data-level="high" data-ts="1797643052">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-147117</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-19T09:17:32">2026-12-19 09:17:32</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="Site isolation issue in the Graphics: WebRender component">Site isolation issue in the Graphics: WebRender component</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147117" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
+                    <tr data-search="cve-2026-147116 use-after-free in the javascript engine component microsoft msrc high 高危" data-level="high" data-ts="1797643045">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-147116</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-19T09:17:25">2026-12-19 09:17:25</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="Use-after-free in the JavaScript Engine component">Use-after-free in the JavaScript Engine component</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147116" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
+                    <tr data-search="cve-2026-147115 incorrect boundary conditions, invalid pointer in the webrtc: networking component microsoft msrc high 高危" data-level="high" data-ts="1797643038">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-147115</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-19T09:17:18">2026-12-19 09:17:18</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="Incorrect boundary conditions, invalid pointer in the WebRTC: Networking component">Incorrect boundary conditions, invalid pointer in the WebRTC: Networking component</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147115" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
+                    <tr data-search="cve-2026-147114 information disclosure in the networking: http component microsoft msrc medium 中危" data-level="medium" data-ts="1797643032">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-147114</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-medium">中危</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-19T09:17:12">2026-12-19 09:17:12</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="Information disclosure in the Networking: HTTP component">Information disclosure in the Networking: HTTP component</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147114" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
+                    <tr data-search="cve-2026-147113 site isolation issue in the webextensions component microsoft msrc high 高危" data-level="high" data-ts="1797643024">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-147113</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-19T09:17:04">2026-12-19 09:17:04</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="Site isolation issue in the WebExtensions component">Site isolation issue in the WebExtensions component</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147113" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
+                    <tr data-search="cve-2026-147112 same-origin policy bypass in the networking: http component microsoft msrc high 高危" data-level="high" data-ts="1797643018">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-147112</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-19T09:16:58">2026-12-19 09:16:58</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="Same-origin policy bypass in the Networking: HTTP component">Same-origin policy bypass in the Networking: HTTP component</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147112" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
+                    <tr data-search="cve-2026-147111 site isolation issue in the dom: navigation component microsoft msrc high 高危" data-level="high" data-ts="1797643013">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-147111</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-19T09:16:53">2026-12-19 09:16:53</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="Site isolation issue in the DOM: Navigation component">Site isolation issue in the DOM: Navigation component</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147111" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
+                    <tr data-search="cve-2026-147110 incorrect boundary conditions in the javascript engine: jit component microsoft msrc high 高危" data-level="high" data-ts="1797643006">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-147110</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-19T09:16:46">2026-12-19 09:16:46</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="Incorrect boundary conditions in the JavaScript Engine: JIT component">Incorrect boundary conditions in the JavaScript Engine: JIT component</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147110" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
+                    <tr data-search="cve-2026-147109 use-after-free in the audio/video component microsoft msrc high 高危" data-level="high" data-ts="1797643000">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-147109</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-19T09:16:40">2026-12-19 09:16:40</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="Use-after-free in the Audio/Video component">Use-after-free in the Audio/Video component</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147109" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
+                    <tr data-search="cve-2026-147108 incorrect boundary conditions in the javascript engine: jit component microsoft msrc high 高危" data-level="high" data-ts="1797642993">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-147108</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-19T09:16:33">2026-12-19 09:16:33</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="Incorrect boundary conditions in the JavaScript Engine: JIT component">Incorrect boundary conditions in the JavaScript Engine: JIT component</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147108" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
+                    <tr data-search="cve-2026-147107 incorrect boundary conditions in the networking: cache component microsoft msrc high 高危" data-level="high" data-ts="1797642986">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-147107</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-19T09:16:26">2026-12-19 09:16:26</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="Incorrect boundary conditions in the Networking: Cache component">Incorrect boundary conditions in the Networking: Cache component</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147107" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
+                    <tr data-search="cve-2026-147105 same-origin policy bypass in the reader mode component in firefox for android microsoft msrc critical 严重" data-level="critical" data-ts="1797642980">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-147105</span></td>
                         <td class="col-level" data-label="等级"><span class="badge badge-critical">严重</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-18T16:00:00">2026-12-18 16:00:00</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="Chromium CVE-2026-153268: Use after free in Network in Google Chrome">Chromium CVE-2026-153268: Use after free in Network in Google Chrome</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153268" target="_blank" rel="noopener noreferrer">查看</a></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-19T09:16:20">2026-12-19 09:16:20</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="Same-origin policy bypass in the Reader Mode component in Firefox for Android">Same-origin policy bypass in the Reader Mode component in Firefox for Android</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147105" target="_blank" rel="noopener noreferrer">查看</a></td>
                     </tr>
 
-                    <tr data-search="cve-2026-153267 chromium cve-2026-153267: use of released resource in skia in google chrome microsoft msrc high 高危" data-level="high" data-ts="1797580800">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-153267</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-18T16:00:00">2026-12-18 16:00:00</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="Chromium CVE-2026-153267: Use of released resource in Skia in Google Chrome">Chromium CVE-2026-153267: Use of released resource in Skia in Google Chrome</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153267" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    <tr data-search="cve-2026-147103 information disclosure in the session restore component microsoft msrc medium 中危" data-level="medium" data-ts="1797642969">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-147103</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-medium">中危</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-19T09:16:09">2026-12-19 09:16:09</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="Information disclosure in the Session Restore component">Information disclosure in the Session Restore component</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147103" target="_blank" rel="noopener noreferrer">查看</a></td>
                     </tr>
 
-                    <tr data-search="cve-2026-153266 chromium cve-2026-153266: type confusion in turbolev in google chrome microsoft msrc high 高危" data-level="high" data-ts="1797580800">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-153266</span></td>
+                    <tr data-search="cve-2026-147101 information disclosure in the machine learning: frontend component microsoft msrc medium 中危" data-level="medium" data-ts="1797642961">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-147101</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-medium">中危</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-19T09:16:01">2026-12-19 09:16:01</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="Information disclosure in the Machine Learning: Frontend component">Information disclosure in the Machine Learning: Frontend component</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147101" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
+                    <tr data-search="cve-2026-147100 incorrect boundary conditions in the dom: editor component microsoft msrc high 高危" data-level="high" data-ts="1797642953">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-147100</span></td>
                         <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-18T16:00:00">2026-12-18 16:00:00</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="Chromium CVE-2026-153266: Type confusion in Turbolev in Google Chrome">Chromium CVE-2026-153266: Type confusion in Turbolev in Google Chrome</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153266" target="_blank" rel="noopener noreferrer">查看</a></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-19T09:15:53">2026-12-19 09:15:53</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="Incorrect boundary conditions in the DOM: Editor component">Incorrect boundary conditions in the DOM: Editor component</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147100" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
+                    <tr data-search="cve-2026-147099 sandbox escape due to incorrect boundary conditions in the graphics: canvaswebgl component microsoft msrc critical 严重" data-level="critical" data-ts="1797642947">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-147099</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-critical">严重</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-19T09:15:47">2026-12-19 09:15:47</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="Sandbox escape due to incorrect boundary conditions in the Graphics: CanvasWebGL component">Sandbox escape due to incorrect boundary conditions in the Graphics: CanvasWebGL component</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147099" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
+                    <tr data-search="cve-2026-147098 sandbox escape due to incorrect boundary conditions in the graphics: webgpu component microsoft msrc critical 严重" data-level="critical" data-ts="1797642942">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-147098</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-critical">严重</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-19T09:15:42">2026-12-19 09:15:42</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="Sandbox escape due to incorrect boundary conditions in the Graphics: WebGPU component">Sandbox escape due to incorrect boundary conditions in the Graphics: WebGPU component</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147098" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
+                    <tr data-search="cve-2026-147097 incorrect boundary conditions in the audio/video: playback component microsoft msrc high 高危" data-level="high" data-ts="1797642936">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-147097</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-19T09:15:36">2026-12-19 09:15:36</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="Incorrect boundary conditions in the Audio/Video: Playback component">Incorrect boundary conditions in the Audio/Video: Playback component</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147097" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
+                    <tr data-search="cve-2026-147096 information disclosure, site isolation issue in the networking: cookies component microsoft msrc medium 中危" data-level="medium" data-ts="1797642930">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-147096</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-medium">中危</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-19T09:15:30">2026-12-19 09:15:30</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="Information disclosure, site isolation issue in the Networking: Cookies component">Information disclosure, site isolation issue in the Networking: Cookies component</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147096" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
+                    <tr data-search="cve-2026-147094 privilege escalation due to incorrect boundary conditions in the audio/video component microsoft msrc high 高危" data-level="high" data-ts="1797642925">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-147094</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-19T09:15:25">2026-12-19 09:15:25</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="Privilege escalation due to incorrect boundary conditions in the Audio/Video component">Privilege escalation due to incorrect boundary conditions in the Audio/Video component</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147094" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
+                    <tr data-search="cve-2026-147093 site isolation issue in the networking: http component microsoft msrc high 高危" data-level="high" data-ts="1797642919">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-147093</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-19T09:15:19">2026-12-19 09:15:19</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="Site isolation issue in the Networking: HTTP component">Site isolation issue in the Networking: HTTP component</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147093" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
+                    <tr data-search="cve-2026-147092 privilege escalation in the webextensions component microsoft msrc high 高危" data-level="high" data-ts="1797642910">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-147092</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-19T09:15:10">2026-12-19 09:15:10</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="Privilege escalation in the WebExtensions component">Privilege escalation in the WebExtensions component</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147092" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
+                    <tr data-search="cve-2026-147091 sandbox escape due to incorrect boundary conditions in the dll services component microsoft msrc critical 严重" data-level="critical" data-ts="1797642905">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-147091</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-critical">严重</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-19T09:15:05">2026-12-19 09:15:05</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="Sandbox escape due to incorrect boundary conditions in the DLL Services component">Sandbox escape due to incorrect boundary conditions in the DLL Services component</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147091" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
+                    <tr data-search="cve-2026-147031 incorrect boundary conditions in the web audio component microsoft msrc high 高危" data-level="high" data-ts="1797642902">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-147031</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-19T09:15:02">2026-12-19 09:15:02</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="Incorrect boundary conditions in the Web Audio component">Incorrect boundary conditions in the Web Audio component</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147031" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
+                    <tr data-search="cve-2026-147090 privilege escalation in the new tab page component microsoft msrc high 高危" data-level="high" data-ts="1797642898">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-147090</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-19T09:14:58">2026-12-19 09:14:58</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="Privilege escalation in the New Tab Page component">Privilege escalation in the New Tab Page component</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147090" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
+                    <tr data-search="cve-2026-147030 sandbox escape due to use-after-free in the networking: cache component microsoft msrc critical 严重" data-level="critical" data-ts="1797642896">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-147030</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-critical">严重</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-19T09:14:56">2026-12-19 09:14:56</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="Sandbox escape due to use-after-free in the Networking: Cache component">Sandbox escape due to use-after-free in the Networking: Cache component</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147030" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
+                    <tr data-search="cve-2026-147089 sandbox escape in the dom: workers component microsoft msrc critical 严重" data-level="critical" data-ts="1797642891">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-147089</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-critical">严重</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-19T09:14:51">2026-12-19 09:14:51</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="Sandbox escape in the DOM: Workers component">Sandbox escape in the DOM: Workers component</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147089" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
+                    <tr data-search="cve-2026-147029 use-after-free in the layout component microsoft msrc high 高危" data-level="high" data-ts="1797642887">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-147029</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-19T09:14:47">2026-12-19 09:14:47</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="Use-after-free in the Layout component">Use-after-free in the Layout component</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147029" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
+                    <tr data-search="cve-2026-147088 mitigation bypass in the networking: http component microsoft msrc high 高危" data-level="high" data-ts="1797642884">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-147088</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-19T09:14:44">2026-12-19 09:14:44</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="Mitigation bypass in the Networking: HTTP component">Mitigation bypass in the Networking: HTTP component</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147088" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
+                    <tr data-search="cve-2026-147028 sandbox escape due to invalid pointer in the storage: indexeddb component microsoft msrc critical 严重" data-level="critical" data-ts="1797642879">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-147028</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-critical">严重</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-19T09:14:39">2026-12-19 09:14:39</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="Sandbox escape due to invalid pointer in the Storage: IndexedDB component">Sandbox escape due to invalid pointer in the Storage: IndexedDB component</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147028" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
+                    <tr data-search="cve-2026-147087 privilege escalation in the graphics: canvaswebgl component microsoft msrc high 高危" data-level="high" data-ts="1797642877">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-147087</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-19T09:14:37">2026-12-19 09:14:37</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="Privilege escalation in the Graphics: CanvasWebGL component">Privilege escalation in the Graphics: CanvasWebGL component</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147087" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
+                    <tr data-search="cve-2026-147027 use-after-free in the svg component microsoft msrc high 高危" data-level="high" data-ts="1797642873">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-147027</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-19T09:14:33">2026-12-19 09:14:33</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="Use-after-free in the SVG component">Use-after-free in the SVG component</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147027" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
+                    <tr data-search="cve-2026-147086 sandbox escape due to race condition, use-after-free in the networking: http component microsoft msrc high 高危" data-level="high" data-ts="1797642870">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-147086</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-19T09:14:30">2026-12-19 09:14:30</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="Sandbox escape due to race condition, use-after-free in the Networking: HTTP component">Sandbox escape due to race condition, use-after-free in the Networking: HTTP component</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147086" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
+                    <tr data-search="cve-2026-147026 uninitialized memory in the graphics: canvaswebgl component microsoft msrc medium 中危" data-level="medium" data-ts="1797642864">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-147026</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-medium">中危</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-19T09:14:24">2026-12-19 09:14:24</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="Uninitialized memory in the Graphics: CanvasWebGL component">Uninitialized memory in the Graphics: CanvasWebGL component</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147026" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
+                    <tr data-search="cve-2026-147085 use-after-free in the javascript: gc component microsoft msrc high 高危" data-level="high" data-ts="1797642863">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-147085</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-19T09:14:23">2026-12-19 09:14:23</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="Use-after-free in the JavaScript: GC component">Use-after-free in the JavaScript: GC component</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147085" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
+                    <tr data-search="cve-2026-147025 incorrect boundary conditions in the networking: cache component microsoft msrc medium 中危" data-level="medium" data-ts="1797642858">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-147025</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-medium">中危</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-19T09:14:18">2026-12-19 09:14:18</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="Incorrect boundary conditions in the Networking: Cache component">Incorrect boundary conditions in the Networking: Cache component</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147025" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
+                    <tr data-search="cve-2026-147084 incorrect boundary conditions in the memory allocator component microsoft msrc high 高危" data-level="high" data-ts="1797642856">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-147084</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-19T09:14:16">2026-12-19 09:14:16</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="Incorrect boundary conditions in the Memory Allocator component">Incorrect boundary conditions in the Memory Allocator component</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147084" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
+                    <tr data-search="cve-2026-146567 sssd: idp provider maps entra id groups by displayname, allowing tenant members to match privileged local groups microsoft msrc high 高危" data-level="high" data-ts="1797642852">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-146567</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-19T09:14:12">2026-12-19 09:14:12</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="Sssd: idp provider maps entra id groups by displayname, allowing tenant members to match privileged local groups">Sssd: idp provider maps entra id groups by displayname, allowing tenant members to match privileged local groups</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-146567" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
+                    <tr data-search="cve-2026-147083 use-after-free in the css parsing and computation component microsoft msrc high 高危" data-level="high" data-ts="1797642849">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-147083</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-19T09:14:09">2026-12-19 09:14:09</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="Use-after-free in the CSS Parsing and Computation component">Use-after-free in the CSS Parsing and Computation component</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147083" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
+                    <tr data-search="cve-2026-147082 incorrect boundary conditions in the javascript engine component microsoft msrc high 高危" data-level="high" data-ts="1797642842">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-147082</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-19T09:14:02">2026-12-19 09:14:02</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="Incorrect boundary conditions in the JavaScript Engine component">Incorrect boundary conditions in the JavaScript Engine component</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147082" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
+                    <tr data-search="cve-2026-147081 invalid pointer in the svg component microsoft msrc medium 中危" data-level="medium" data-ts="1797642835">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-147081</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-medium">中危</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-19T09:13:55">2026-12-19 09:13:55</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="Invalid pointer in the SVG component">Invalid pointer in the SVG component</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147081" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
+                    <tr data-search="cve-2026-145199 gstreamer1: gstreamer: uncontrolled recursion in caps/value and flv amf metadata parsing leading to stack exhaustion microsoft msrc high 高危" data-level="high" data-ts="1797642834">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-145199</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-19T09:13:54">2026-12-19 09:13:54</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="Gstreamer1: gstreamer: uncontrolled recursion in caps/value and flv amf metadata parsing leading to stack exhaustion">Gstreamer1: gstreamer: uncontrolled recursion in caps/value and flv amf metadata parsing leading to stack exhaustion</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145199" target="_blank" rel="noopener noreferrer">查看</a></td>
                     </tr>
 
                     </tbody>
@@ -8926,7 +8926,7 @@
         </div>
     </div>
     <div class="wrap copyright">
-        <p>© 2026 渊龙Sec安全团队 · 页面由 GitHub Actions 自动生成 · 最近一次构建 2026-12-19 11:18:45</p>
+        <p>© 2026 渊龙Sec安全团队 · 页面由 GitHub Actions 自动生成 · 最近一次构建 2026-12-19 17:48:43</p>
     </div>
 </footer>
 
