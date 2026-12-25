@@ -25,7 +25,7 @@
             <h1>威胁情报播报</h1>
             <p class="lede">自动聚合公开漏洞情报源，每 4 小时更新一次，聚焦最新披露与已被在野利用的高危漏洞，并提供 Kimi K3 模型的分析，能够马上锁定近 5 天的重大漏洞。</p>
             <div class="hero-meta">
-                <span class="meta-item"><span class="meta-dot" aria-hidden="true"></span>最后更新 <time datetime="2026-12-26T02:10:39+08:00">2026-12-26 02:10:39</time></span>
+                <span class="meta-item"><span class="meta-dot" aria-hidden="true"></span>最后更新 <time datetime="2026-12-26T07:42:38+08:00">2026-12-26 07:42:38</time></span>
                 <span class="meta-item">16 个情报源</span>
                 <span class="meta-item">938 条记录</span>
             </div>
@@ -62,8 +62,8 @@
                 <span class="ai-badge">AI 研判</span>
                 <h2 id="ai-summary-title">近期高风险漏洞研判</h2>
             </div>
-            <p class="ai-summary-text">我在 github.com、www.exploit-db.com、sploitus.com 等平台对上述漏洞进行了检索，均未检索到公开 PoC/EXP（这些 CVE 编号为 2026 年新编号，公开利用代码尚未出现，无法提供链接，不做编造）。 本窗口共 30 条候选，其中 6 条已被 CISA 列入在野利用目录，应立即处置：CVE-2026-125615 与 CVE-2026-144980（Six Apart Movable Type 系统命令注入及可观察差异），前者可未授权执行命令，属利用门槛最低、危害最高的一类，凡暴露于公网的 Movable Type 实例应紧急打补丁并排查入侵痕迹；CVE-2026-156441 与 CVE-2026-156442（Quantum CatDV Server 关键功能缺失认证与 SQL 注入），媒体资产服务器一旦被未授权访问即可拖库甚至横向；CVE-2026-145459（Apple iOS/iPadOS SQL 注入）涉及海量移动终端，需推动尽快升级到修复版本；CVE-2026-138442（ServiceNow AI 平台不安全反射），ServiceNow 在企业广泛部署且常含高权限业务数据，须优先升级并核查平台访问日志。 除在野利用条目外，建议同步重点关注三类：一是认证/密钥基础设施类，如 CVE-2026-155441（MIT krb5 kadmind 无效指针释放）、CVE-2026-159417/159426/159425（Convex Auth 认证绕过、Certimate 证书校验失效与冒充），影响认证体系根基；二是云原生与 CI/CD 类，如 Argo CD 批量漏洞（CVE-2026-159580/159562/159564 等，含参数注入与 SCM 白名单绕过）及 CVE-2026-159194（Forgejo pull_request_target 工作流窃取仓库密钥），直接威胁软件供应链；三是 CVE-2026-93417（Dragonball virtio-blk 虚拟机逃逸），云宿主机环境风险极高。 国内产品方面，本清单未见明确标注的国产厂商产品漏洞（Certimate 为国产开源证书管理工具，可视为国内生态组件，建议国内使用者优先升级至 0.4.43 及以上）。总体建议：先处置 6 条 CISA 在野利用条目，随后按互联网暴露面优先修复 Argo CD、Forgejo、Movable Type、CatDV，并对 kadmind、虚拟化平台安排窗口期升级，同时加强 WAF 与日志监测以弥补 PoC 尚未公开但已知被利用的防御空档。</p>
-            <p class="ai-summary-meta">基于近 5 天 30 条候选情报 · k3 · 2026-12-26 02:10:39</p>
+            <p class="ai-summary-text">本时间窗口内风险最集中的是 12 月 22-23 日集中进入 CISA KEV 的六枚在野利用漏洞，应作为最高优先级处置。首推 CVE-2026-138442（ServiceNow AI Platform 不安全反射，CVSS 9.3），未认证即可绕过脚本沙箱执行任意代码，且 ServiceNow 实例通常承载企业核心工单与凭据数据，CISA 给出的修复期限为 12 月 25 日，已确认在野利用，须立即按厂商 KB 补丁升级并回溯排查入侵痕迹；其次是 CVE-2026-125615（Movable Type mt-wizard.cgi 未认证 OS 命令注入，CVSS 9.3+），12 月初已被利用、EPSS 达 5.3%、利用门槛极低（向安装向导 CGI 发一个请求即可），应升级至 9.3.2/9.0.12/8.8.8 并检查站点上是否仍暴露 mt-wizard.cgi；配套的 CVE-2026-144980（Movable Type Data API 信息泄露，已确认在野利用）需升级至 9.3.3/9.0.13/8.8.9。第三是 CVE-2026-156441（Quantum CatDV Server 关键功能缺失认证，CVSS 9.1），攻击者无需登录即可创建管理员账户，已有真实客户受害案例，且补丁后不会自动清除攻击者已建的恶意账户，升级 10.8.1 后必须审计用户列表；同产品的 CVE-2026-156442 SQL 注入一并修复。第四是 CVE-2026-145459（Apple iOS/iPadOS MobileBackup SQL 注入可致任意代码执行，在野利用，已列入 KEV），推动终端用户升级至 iOS/iPadOS 27.3.1。此外建议关注 CVE-2026-93417（Kata Containers Dragonball virtio-blk 缺失长度校验导致 guest-to-host 虚拟机逃逸），多租户云环境风险极高，应升级 4.0.0 或临时更换 VMM。其余 Argo CD 系列、Open WebUI CVE-2026-154786（浏览器预览路径穿越触达终端服务 API，已在 0.13.5 修复）、JoomCCK CVE-2026-155576 未授权 RCE 按常规节奏修复。国内产品方面，本清单未出现明确中国厂商产品的高危条目。PoC/EXP 检索结果：上述漏洞在 GitHub、Exploit-DB、Sploitus 平台均未检索到公开的可用 PoC/EXP（仅存在 GitHub 安全公告 https://github.com/kata-containers/kata-containers/security/advisories/GHSA-fgm4-mv68-h344 及厂商通告），各在野利用漏洞目前仅有攻击报告而无公开利用代码，但不排除地下渠道已有利用工具，建议按 KEV 期限优先处置。</p>
+            <p class="ai-summary-meta">基于近 5 天 30 条候选情报 · k3 · 2026-12-26 07:42:38</p>
         </section>
 
 
@@ -645,7 +645,7 @@
                 <span class="toggle-icon" aria-hidden="true"></span>
                 <span class="source-heading">
                     <span class="source-name" role="heading" aria-level="2">斗象漏洞情报中心</span>
-                    <span class="source-meta">最近更新 2026-12-25 23:17:59 · <span class="card-count" data-total="60">60 条</span></span>
+                    <span class="source-meta">最近更新 2026-12-26 04:18:18 · <span class="card-count" data-total="60">60 条</span></span>
                 </span>
             </button>
             <a class="source-more" href="https://vip.tophant.com/intellList" target="_blank" rel="noopener">访问来源 <span aria-hidden="true">→</span></a>
@@ -664,6 +664,214 @@
                         </tr>
                     </thead>
                     <tbody>
+                    <tr data-search="cve-2026-132818 strongswan gmp和botan插件处理超大rsa公钥导致拒绝服务漏洞 斗象漏洞情报中心 medium 中危" data-level="medium" data-ts="1798229898">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-132818</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-medium">中危</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-26T04:18:18">2026-12-26 04:18:18</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="strongSwan gmp和botan插件处理超大RSA公钥导致拒绝服务漏洞">strongSwan gmp和botan插件处理超大RSA公钥导致拒绝服务漏洞</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://vip.tophant.com/detail/2136584373548486656" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
+                    <tr data-search="cve-2026-132819 strongswan ha插件处理长ike和eap身份导致死锁或状态操纵漏洞 斗象漏洞情报中心 medium 中危" data-level="medium" data-ts="1798229898">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-132819</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-medium">中危</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-26T04:18:18">2026-12-26 04:18:18</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="strongSwan ha插件处理长IKE和EAP身份导致死锁或状态操纵漏洞">strongSwan ha插件处理长IKE和EAP身份导致死锁或状态操纵漏洞</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://vip.tophant.com/detail/2136584415613161472" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
+                    <tr data-search="cve-2026-132816 strongswan libcharon 处理 ikev1 初始消息分片不当导致资源耗尽漏洞 斗象漏洞情报中心 medium 中危" data-level="medium" data-ts="1798229898">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-132816</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-medium">中危</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-26T04:18:18">2026-12-26 04:18:18</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="strongSwan libcharon 处理 IKEv1 初始消息分片不当导致资源耗尽漏洞">strongSwan libcharon 处理 IKEv1 初始消息分片不当导致资源耗尽漏洞</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://vip.tophant.com/detail/2136584373514932224" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
+                    <tr data-search="cve-2026-132817 strongswan libcharon 处理未建立 ike sa 上包含 auth_lifetime 通知的 informational 请求导致崩溃漏洞 斗象漏洞情报中心 high 高危" data-level="high" data-ts="1798229898">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-132817</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-26T04:18:18">2026-12-26 04:18:18</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="strongSwan libcharon 处理未建立 IKE SA 上包含 AUTH_LIFETIME 通知的 INFORMATIONAL 请求导致崩溃漏洞">strongSwan libcharon 处理未建立 IKE SA 上包含 AUTH_LIFETIME 通知的 INFORMATIONAL 请求导致崩溃漏洞</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://vip.tophant.com/detail/2136584373489766400" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
+                    <tr data-search="cve-2026-132820 strongswan libstrongswan x.509扩展oid解析认证绕过漏洞 斗象漏洞情报中心 high 高危" data-level="high" data-ts="1798229898">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-132820</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-26T04:18:18">2026-12-26 04:18:18</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="strongSwan libstrongswan X.509扩展OID解析认证绕过漏洞">strongSwan libstrongswan X.509扩展OID解析认证绕过漏洞</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://vip.tophant.com/detail/2136584373506543616" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
+                    <tr data-search="cve-2026-132821 strongswan libcharon 处理未受保护的 ikev1 informational 消息导致响应方崩溃或客户端重定向漏洞 斗象漏洞情报中心 medium 中危" data-level="medium" data-ts="1798229898">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-132821</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-medium">中危</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-26T04:18:18">2026-12-26 04:18:18</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="strongSwan libcharon 处理未受保护的 IKEv1 INFORMATIONAL 消息导致响应方崩溃或客户端重定向漏洞">strongSwan libcharon 处理未受保护的 IKEv1 INFORMATIONAL 消息导致响应方崩溃或客户端重定向漏洞</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://vip.tophant.com/detail/2136584415613161473" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
+                    <tr data-search="cve-2026-132811 strongswan libcharon在eap场景下处理缺少auth载荷的ike_auth响应导致客户端密码泄露 斗象漏洞情报中心 medium 中危" data-level="medium" data-ts="1798229897">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-132811</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-medium">中危</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-26T04:18:17">2026-12-26 04:18:17</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="strongSwan libcharon在EAP场景下处理缺少AUTH载荷的IKE_AUTH响应导致客户端密码泄露">strongSwan libcharon在EAP场景下处理缺少AUTH载荷的IKE_AUTH响应导致客户端密码泄露</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://vip.tophant.com/detail/2136584373477183488" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
+                    <tr data-search="cve-2026-132815 strongswan libstrongswan证书载荷哈希与url编码处理不当导致服务端请求伪造或拒绝服务 斗象漏洞情报中心 medium 中危" data-level="medium" data-ts="1798229897">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-132815</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-medium">中危</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-26T04:18:17">2026-12-26 04:18:17</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="strongSwan libstrongswan证书载荷哈希与URL编码处理不当导致服务端请求伪造或拒绝服务">strongSwan libstrongswan证书载荷哈希与URL编码处理不当导致服务端请求伪造或拒绝服务</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://vip.tophant.com/detail/2136584373477183489" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
+                    <tr data-search="cve-2026-132813 strongswan libpttls处理pt-tls消息不当导致资源耗尽或崩溃的拒绝服务漏洞 斗象漏洞情报中心 high 高危" data-level="high" data-ts="1798229897">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-132813</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-26T04:18:17">2026-12-26 04:18:17</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="strongSwan libpttls处理PT-TLS消息不当导致资源耗尽或崩溃的拒绝服务漏洞">strongSwan libpttls处理PT-TLS消息不当导致资源耗尽或崩溃的拒绝服务漏洞</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://vip.tophant.com/detail/2136584373477183490" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
+                    <tr data-search="cve-2026-132812 strongswan crl处理不当导致已吊销对端证书未被拒绝漏洞 斗象漏洞情报中心 low 低危" data-level="low" data-ts="1798229897">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-132812</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-low">低危</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-26T04:18:17">2026-12-26 04:18:17</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="strongSwan CRL处理不当导致已吊销对端证书未被拒绝漏洞">strongSwan CRL处理不当导致已吊销对端证书未被拒绝漏洞</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://vip.tophant.com/detail/2136584373531709440" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
+                    <tr data-search="cve-2026-160039 hexacluster pg_dbms_job扩展因作业内reset role导致以非预期身份执行并可超级用户执行sql漏洞 斗象漏洞情报中心 high 高危" data-level="high" data-ts="1798222739">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-160039</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-26T02:18:59">2026-12-26 02:18:59</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="HexaCluster pg_dbms_job扩展因作业内RESET ROLE导致以非预期身份执行并可超级用户执行SQL漏洞">HexaCluster pg_dbms_job扩展因作业内RESET ROLE导致以非预期身份执行并可超级用户执行SQL漏洞</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://vip.tophant.com/detail/2136554133434535937" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
+                    <tr data-search="cve-2026-159726 groundhogg 插件基础跨站脚本漏洞导致代码注入 斗象漏洞情报中心 medium 中危" data-level="medium" data-ts="1798222738">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-159726</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-medium">中危</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-26T02:18:58">2026-12-26 02:18:58</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="Groundhogg 插件基础跨站脚本漏洞导致代码注入">Groundhogg 插件基础跨站脚本漏洞导致代码注入</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://vip.tophant.com/detail/2136554133430341632" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
+                    <tr data-search="cve-2026-159724 groundhogg 插件缺少授权导致访问控制安全级别配置不当可被利用 斗象漏洞情报中心 medium 中危" data-level="medium" data-ts="1798222738">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-159724</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-medium">中危</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-26T02:18:58">2026-12-26 02:18:58</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="Groundhogg 插件缺少授权导致访问控制安全级别配置不当可被利用">Groundhogg 插件缺少授权导致访问控制安全级别配置不当可被利用</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://vip.tophant.com/detail/2136554133434535936" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
+                    <tr data-search="cve-2026-160030 arcjet go sdk 脱敏字节偏移量错误导致敏感数据泄露漏洞 斗象漏洞情报中心 medium 中危" data-level="medium" data-ts="1798215511">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-160030</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-medium">中危</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-26T00:18:31">2026-12-26 00:18:31</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="Arcjet Go SDK 脱敏字节偏移量错误导致敏感数据泄露漏洞">Arcjet Go SDK 脱敏字节偏移量错误导致敏感数据泄露漏洞</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://vip.tophant.com/detail/2136523973935108096" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
+                    <tr data-search="cve-2026-160031 arcjet go sdk 1.0.0-rc.2之前版本敏感信息分词器不受控递归导致拒绝服务漏洞 斗象漏洞情报中心 medium 中危" data-level="medium" data-ts="1798215511">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-160031</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-medium">中危</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-26T00:18:31">2026-12-26 00:18:31</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="Arcjet Go SDK 1.0.0-rc.2之前版本敏感信息分词器不受控递归导致拒绝服务漏洞">Arcjet Go SDK 1.0.0-rc.2之前版本敏感信息分词器不受控递归导致拒绝服务漏洞</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://vip.tophant.com/detail/2136523975558303744" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
+                    <tr data-search="cve-2026-160028 barebox usb_parse_config() 接口与端点边界检查差一错误导致越界写漏洞 斗象漏洞情报中心 medium 中危" data-level="medium" data-ts="1798215510">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-160028</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-medium">中危</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-26T00:18:30">2026-12-26 00:18:30</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="barebox usb_parse_config() 接口与端点边界检查差一错误导致越界写漏洞">barebox usb_parse_config() 接口与端点边界检查差一错误导致越界写漏洞</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://vip.tophant.com/detail/2136523975243730944" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
+                    <tr data-search="cve-2026-160024 websoft9 2.4.7之前版本apphub控制平面api缺少身份认证漏洞 斗象漏洞情报中心 high 高危" data-level="high" data-ts="1798215510">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-160024</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-26T00:18:30">2026-12-26 00:18:30</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="Websoft9 2.4.7之前版本apphub控制平面API缺少身份认证漏洞">Websoft9 2.4.7之前版本apphub控制平面API缺少身份认证漏洞</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://vip.tophant.com/detail/2136523970952957952" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
+                    <tr data-search="cve-2026-160026 iotsharp 规则图保存接口越权访问导致跨租户规则链篡改 斗象漏洞情报中心 medium 中危" data-level="medium" data-ts="1798215510">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-160026</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-medium">中危</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-26T00:18:30">2026-12-26 00:18:30</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="IoTSharp 规则图保存接口越权访问导致跨租户规则链篡改">IoTSharp 规则图保存接口越权访问导致跨租户规则链篡改</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://vip.tophant.com/detail/2136523970952957953" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
+                    <tr data-search="cve-2026-160029 arcjet python sdk 1.1.0之前版本webassembly敏感信息分词器不受控递归导致敏感信息检测绕过漏洞 斗象漏洞情报中心 medium 中危" data-level="medium" data-ts="1798215510">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-160029</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-medium">中危</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-26T00:18:30">2026-12-26 00:18:30</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="Arcjet Python SDK 1.1.0之前版本WebAssembly敏感信息分词器不受控递归导致敏感信息检测绕过漏洞">Arcjet Python SDK 1.1.0之前版本WebAssembly敏感信息分词器不受控递归导致敏感信息检测绕过漏洞</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://vip.tophant.com/detail/2136523973893165056" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
+                    <tr data-search="cve-2026-160025 websoft9 2.4.7之前版本存在硬编码凭据漏洞，攻击者可利用config.ini中公开的x-api-key认证apphub控制面api并部署应用或修改主机配置 斗象漏洞情报中心 high 高危" data-level="high" data-ts="1798215510">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-160025</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-26T00:18:30">2026-12-26 00:18:30</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="Websoft9 2.4.7之前版本存在硬编码凭据漏洞，攻击者可利用config.ini中公开的x-api-key认证apphub控制面API并部署应用或修改主机配置">Websoft9 2.4.7之前版本存在硬编码凭据漏洞，攻击者可利用config.ini中公开的x-api-key认证apphub控制面API并部署应用或修改主机配置</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://vip.tophant.com/detail/2136523970952957954" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
+                    <tr data-search="cve-2026-160027 fastapiadmin crudbase.delete 数据范围权限校验缺失导致越权删除漏洞 斗象漏洞情报中心 medium 中危" data-level="medium" data-ts="1798215510">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-160027</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-medium">中危</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-26T00:18:30">2026-12-26 00:18:30</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="FastapiAdmin CRUDBase.delete 数据范围权限校验缺失导致越权删除漏洞">FastapiAdmin CRUDBase.delete 数据范围权限校验缺失导致越权删除漏洞</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://vip.tophant.com/detail/2136523970952957956" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
+                    <tr data-search="cve-2026-160021 taskosaur jirasyncservice 授权绕过导致跨租户任务接管 斗象漏洞情报中心 high 高危" data-level="high" data-ts="1798215509">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-160021</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-26T00:18:29">2026-12-26 00:18:29</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="Taskosaur JiraSyncService 授权绕过导致跨租户任务接管">Taskosaur JiraSyncService 授权绕过导致跨租户任务接管</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://vip.tophant.com/detail/2136523970952957955" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
+                    <tr data-search="cve-2026-160020 ai-jail --protect-git-metadata 保护机制失效导致 git 元数据篡改并在宿主机执行代码 斗象漏洞情报中心 high 高危" data-level="high" data-ts="1798215509">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-160020</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-26T00:18:29">2026-12-26 00:18:29</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="ai-jail --protect-git-metadata 保护机制失效导致 Git 元数据篡改并在宿主机执行代码">ai-jail --protect-git-metadata 保护机制失效导致 Git 元数据篡改并在宿主机执行代码</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://vip.tophant.com/detail/2136523970952957958" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
+                    <tr data-search="cve-2026-160022 taskosaur 0.1.4之前版本rolesguard授权不当导致跨租户访问jira和trello集成 斗象漏洞情报中心 high 高危" data-level="high" data-ts="1798215509">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-160022</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-26T00:18:29">2026-12-26 00:18:29</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="Taskosaur 0.1.4之前版本RolesGuard授权不当导致跨租户访问Jira和Trello集成">Taskosaur 0.1.4之前版本RolesGuard授权不当导致跨租户访问Jira和Trello集成</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://vip.tophant.com/detail/2136523970952957957" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
+                    <tr data-search="cve-2026-160023 magnitude cli 0.1.4之前版本acn本地服务cors策略过于宽松导致命令执行 斗象漏洞情报中心 high 高危" data-level="high" data-ts="1798215509">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-160023</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-26T00:18:29">2026-12-26 00:18:29</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="Magnitude CLI 0.1.4之前版本ACN本地服务CORS策略过于宽松导致命令执行">Magnitude CLI 0.1.4之前版本ACN本地服务CORS策略过于宽松导致命令执行</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://vip.tophant.com/detail/2136524008819134464" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
+                    <tr data-search="cve-2026-160023 magnitude cli acn 本地服务跨域策略不当导致命令执行漏洞 斗象漏洞情报中心 high 高危" data-level="high" data-ts="1798215509">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-160023</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-26T00:18:29">2026-12-26 00:18:29</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="Magnitude CLI ACN 本地服务跨域策略不当导致命令执行漏洞">Magnitude CLI ACN 本地服务跨域策略不当导致命令执行漏洞</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://vip.tophant.com/detail/2136524025785094144" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
                     <tr data-search="cve-2026-157196 wpmobile.app 存储型跨站脚本漏洞 斗象漏洞情报中心 high 高危" data-level="high" data-ts="1798211879">
                         <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-157196</span></td>
                         <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
@@ -934,214 +1142,6 @@
                         <td class="col-time" data-label="披露时间"><time datetime="2026-12-25T22:19:00">2026-12-25 22:19:00</time><span class="badge-new">NEW</span></td>
                         <td class="col-title" data-label="标题" title="Pardus证书管理器TOCTOU竞态条件漏洞">Pardus证书管理器TOCTOU竞态条件漏洞</td>
                         <td class="col-link" data-label="详情"><a class="detail-link" href="https://vip.tophant.com/detail/2136493798551851008" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="cve-2026-132134 heap out-of-bounds read via crafted .pen file in tübi̇tak bi̇lgem&#x27;s pardus-pen 斗象漏洞情报中心 low 低危" data-level="low" data-ts="1798203685">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-132134</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-low">低危</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-25T21:01:25">2026-12-25 21:01:25</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="Heap Out-of-Bounds Read via Crafted .pen File in TÜBİTAK BİLGEM&#x27;s pardus-pen">Heap Out-of-Bounds Read via Crafted .pen File in TÜBİTAK BİLGEM&#x27;s pardus-pen</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://vip.tophant.com/detail/2136462910954803200" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="cve-2026-157001 wordpress participants database plugin &lt; 2.7.9 - insecure direct object references (idor) vulnerability 斗象漏洞情报中心 medium 中危" data-level="medium" data-ts="1798203631">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-157001</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-medium">中危</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-25T21:00:31">2026-12-25 21:00:31</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="WordPress Participants Database plugin &lt; 2.7.9 - Insecure Direct Object References (IDOR) vulnerability">WordPress Participants Database plugin &lt; 2.7.9 - Insecure Direct Object References (IDOR) vulnerability</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://vip.tophant.com/detail/2136462871989719040" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="cve-2026-157007 wordpress autoship cloud for woocommerce subscription products plugin &lt; 2.18.4 - broken access control vulnerability 斗象漏洞情报中心 medium 中危" data-level="medium" data-ts="1798203631">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-157007</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-medium">中危</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-25T21:00:31">2026-12-25 21:00:31</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="WordPress Autoship Cloud for WooCommerce Subscription Products plugin &lt; 2.18.4 - Broken Access Control vulnerability">WordPress Autoship Cloud for WooCommerce Subscription Products plugin &lt; 2.18.4 - Broken Access Control vulnerability</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://vip.tophant.com/detail/2136462872019079168" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="cve-2026-150905 wordpress thim elementor kit plugin &lt; 1.5.2 - cross site request forgery (csrf) vulnerability 斗象漏洞情报中心 high 高危" data-level="high" data-ts="1798203630">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-150905</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-25T21:00:30">2026-12-25 21:00:30</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="WordPress Thim Elementor Kit plugin &lt; 1.5.2 - Cross Site Request Forgery (CSRF) vulnerability">WordPress Thim Elementor Kit plugin &lt; 1.5.2 - Cross Site Request Forgery (CSRF) vulnerability</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://vip.tophant.com/detail/2136462869678657536" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="cve-2026-152587 wordpress ultimate membership pro plugin &lt; 13.7.5.5.1 - broken access control vulnerability 斗象漏洞情报中心 high 高危" data-level="high" data-ts="1798203628">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-152587</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-25T21:00:28">2026-12-25 21:00:28</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="WordPress Ultimate Membership Pro plugin &lt; 13.7.5.5.1 - Broken Access Control vulnerability">WordPress Ultimate Membership Pro plugin &lt; 13.7.5.5.1 - Broken Access Control vulnerability</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://vip.tophant.com/detail/2136462869838041088" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="cve-2026-152581 wordpress weforms plugin &lt; 1.6.32 - cross site scripting (xss) vulnerability 斗象漏洞情报中心 high 高危" data-level="high" data-ts="1798203627">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-152581</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-25T21:00:27">2026-12-25 21:00:27</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="WordPress weForms plugin &lt; 1.6.32 - Cross Site Scripting (XSS) vulnerability">WordPress weForms plugin &lt; 1.6.32 - Cross Site Scripting (XSS) vulnerability</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://vip.tophant.com/detail/2136462869821263872" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="cve-2026-157009 wordpress favicon rotator plugin &lt; 1.3.1 - cross site scripting (xss) vulnerability 斗象漏洞情报中心 high 高危" data-level="high" data-ts="1798203627">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-157009</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-25T21:00:27">2026-12-25 21:00:27</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="WordPress Favicon Rotator plugin &lt; 1.3.1 - Cross Site Scripting (XSS) vulnerability">WordPress Favicon Rotator plugin &lt; 1.3.1 - Cross Site Scripting (XSS) vulnerability</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://vip.tophant.com/detail/2136462872023273472" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="cve-2026-158663 wordpress essential real estate plugin &lt; 5.4.2 - cross site scripting (xss) vulnerability 斗象漏洞情报中心 medium 中危" data-level="medium" data-ts="1798203627">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-158663</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-medium">中危</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-25T21:00:27">2026-12-25 21:00:27</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="WordPress Essential Real Estate plugin &lt; 5.4.2 - Cross Site Scripting (XSS) vulnerability">WordPress Essential Real Estate plugin &lt; 5.4.2 - Cross Site Scripting (XSS) vulnerability</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://vip.tophant.com/detail/2136462872346234880" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="cve-2026-127070 information disclosure in tübi̇tak bi̇lgem&#x27;s pardus-pen 斗象漏洞情报中心 medium 中危" data-level="medium" data-ts="1798202719">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-127070</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-medium">中危</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-25T20:45:19">2026-12-25 20:45:19</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="Information Disclosure in TÜBİTAK BİLGEM&#x27;s pardus-pen">Information Disclosure in TÜBİTAK BİLGEM&#x27;s pardus-pen</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://vip.tophant.com/detail/2136462910837362688" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="cve-2026-159713 jetbrains hub 未认证拒绝服务漏洞（rest api 递归字段扩展） 斗象漏洞情报中心 high 高危" data-level="high" data-ts="1798197887">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-159713</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-25T19:24:47">2026-12-25 19:24:47</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="JetBrains Hub 未认证拒绝服务漏洞（REST API 递归字段扩展）">JetBrains Hub 未认证拒绝服务漏洞（REST API 递归字段扩展）</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://vip.tophant.com/detail/2136462721267404800" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="cve-2026-159714 jetbrains hub 2026.3.2121 之前版本组同步按名称而非 id 识别 google workspace 组导致权限提升 斗象漏洞情报中心 high 高危" data-level="high" data-ts="1798197886">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-159714</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-25T19:24:46">2026-12-25 19:24:46</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="JetBrains Hub 2026.3.2121 之前版本组同步按名称而非 ID 识别 Google Workspace 组导致权限提升">JetBrains Hub 2026.3.2121 之前版本组同步按名称而非 ID 识别 Google Workspace 组导致权限提升</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://vip.tophant.com/detail/2136462721267404801" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="cve-2026-159684 wordpress cool formkit lite plugin &lt; 2.7.15 - broken access control vulnerability 斗象漏洞情报中心 medium 中危" data-level="medium" data-ts="1798197568">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-159684</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-medium">中危</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-25T19:19:28">2026-12-25 19:19:28</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="WordPress Cool Formkit Lite plugin &lt; 2.7.15 - Broken Access Control vulnerability">WordPress Cool Formkit Lite plugin &lt; 2.7.15 - Broken Access Control vulnerability</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://vip.tophant.com/detail/2136462720894111744" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="cve-2026-159698 tastyigniter ti-theme-orange 结账支付方式选择工作流执行不当导致订单金额与已保存商品不同步漏洞 斗象漏洞情报中心 high 高危" data-level="high" data-ts="1798197483">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-159698</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-25T19:18:03">2026-12-25 19:18:03</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="TastyIgniter ti-theme-orange 结账支付方式选择工作流执行不当导致订单金额与已保存商品不同步漏洞">TastyIgniter ti-theme-orange 结账支付方式选择工作流执行不当导致订单金额与已保存商品不同步漏洞</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://vip.tophant.com/detail/2136433340314685440" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="cve-2026-159699 tastyigniter core 4.6.5之前listcontroller::index_ondelete授权绕过导致跨地点永久删除订单、评价或用餐区漏洞 斗象漏洞情报中心 medium 中危" data-level="medium" data-ts="1798197483">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-159699</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-medium">中危</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-25T19:18:03">2026-12-25 19:18:03</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="TastyIgniter core 4.6.5之前ListController::index_onDelete授权绕过导致跨地点永久删除订单、评价或用餐区漏洞">TastyIgniter core 4.6.5之前ListController::index_onDelete授权绕过导致跨地点永久删除订单、评价或用餐区漏洞</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://vip.tophant.com/detail/2136433340373405696" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="cve-2026-159700 tastyigniter core 管理后台表格组件存储型跨站脚本漏洞 斗象漏洞情报中心 high 高危" data-level="high" data-ts="1798197483">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-159700</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-25T19:18:03">2026-12-25 19:18:03</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="TastyIgniter core 管理后台表格组件存储型跨站脚本漏洞">TastyIgniter core 管理后台表格组件存储型跨站脚本漏洞</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://vip.tophant.com/detail/2136433340402765824" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="cve-2026-159701 tastyigniter ti-ext-api 嵌套关系写入缺失授权导致越权修改关联记录与账户接管 斗象漏洞情报中心 high 高危" data-level="high" data-ts="1798197483">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-159701</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-25T19:18:03">2026-12-25 19:18:03</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="TastyIgniter ti-ext-api 嵌套关系写入缺失授权导致越权修改关联记录与账户接管">TastyIgniter ti-ext-api 嵌套关系写入缺失授权导致越权修改关联记录与账户接管</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://vip.tophant.com/detail/2136433340482457600" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="cve-2026-159702 tastyigniter 员工账户表单批量赋值权限提升漏洞 斗象漏洞情报中心 high 高危" data-level="high" data-ts="1798197483">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-159702</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-25T19:18:03">2026-12-25 19:18:03</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="TastyIgniter 员工账户表单批量赋值权限提升漏洞">TastyIgniter 员工账户表单批量赋值权限提升漏洞</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://vip.tophant.com/detail/2136433340570537984" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="cve-2026-159697 nocobase 文件管理器插件授权不当导致已认证用户可通过嵌套存储关联修改存储配置并实现远程代码执行 斗象漏洞情报中心 high 高危" data-level="high" data-ts="1798197482">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-159697</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-25T19:18:02">2026-12-25 19:18:02</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="NocoBase 文件管理器插件授权不当导致已认证用户可通过嵌套存储关联修改存储配置并实现远程代码执行">NocoBase 文件管理器插件授权不当导致已认证用户可通过嵌套存储关联修改存储配置并实现远程代码执行</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://vip.tophant.com/detail/2136433340310491136" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="cve-2026-159661 coros apex 2 pro 蓝牙命令处理组件栈缓冲区溢出漏洞 斗象漏洞情报中心 high 高危" data-level="high" data-ts="1798197482">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-159661</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-25T19:18:02">2026-12-25 19:18:02</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="COROS APEX 2 Pro 蓝牙命令处理组件栈缓冲区溢出漏洞">COROS APEX 2 Pro 蓝牙命令处理组件栈缓冲区溢出漏洞</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://vip.tophant.com/detail/2136433424305623040" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="cve-2026-159661 coros apex 2 pro 蓝牙命令处理栈缓冲区溢出漏洞 斗象漏洞情报中心 high 高危" data-level="high" data-ts="1798197482">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-159661</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-25T19:18:02">2026-12-25 19:18:02</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="COROS APEX 2 Pro 蓝牙命令处理栈缓冲区溢出漏洞">COROS APEX 2 Pro 蓝牙命令处理栈缓冲区溢出漏洞</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://vip.tophant.com/detail/2136433454047432704" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="cve-2023-54429 http-proxy 处理 trailer 头未捕获异常导致代理进程崩溃漏洞 斗象漏洞情报中心 high 高危" data-level="high" data-ts="1798197480">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2023-54429</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-25T19:18:00">2026-12-25 19:18:00</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="http-proxy 处理 Trailer 头未捕获异常导致代理进程崩溃漏洞">http-proxy 处理 Trailer 头未捕获异常导致代理进程崩溃漏洞</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://vip.tophant.com/detail/2136433340096581632" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="cve-2022-51037 node-fetch 重定向响应处理未捕获异常导致 node.js 进程崩溃漏洞 斗象漏洞情报中心 high 高危" data-level="high" data-ts="1798197479">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2022-51037</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-25T19:17:59">2026-12-25 19:17:59</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="node-fetch 重定向响应处理未捕获异常导致 Node.js 进程崩溃漏洞">node-fetch 重定向响应处理未捕获异常导致 Node.js 进程崩溃漏洞</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://vip.tophant.com/detail/2136433340125941760" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="cve-2026-159662 openairinterface oai-cn5g-amf amf ngap paging path fivegstmsi.cpp encode uncaught exception 斗象漏洞情报中心 medium 中危" data-level="medium" data-ts="1798197309">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-159662</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-medium">中危</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-25T19:15:09">2026-12-25 19:15:09</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="OpenAirInterface oai-cn5g-amf AMF NGAP Paging Path FiveGSTmsi.cpp encode uncaught exception">OpenAirInterface oai-cn5g-amf AMF NGAP Paging Path FiveGSTmsi.cpp encode uncaught exception</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://vip.tophant.com/detail/2136462720680202240" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="cve-2026-159683 wordpress cryptocurrency widgets for elementor plugin &lt; 1.9.5 - cross site scripting (xss) vulnerability 斗象漏洞情报中心 medium 中危" data-level="medium" data-ts="1798195771">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-159683</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-medium">中危</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-25T18:49:31">2026-12-25 18:49:31</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="WordPress Cryptocurrency Widgets For Elementor plugin &lt; 1.9.5 - Cross Site Scripting (XSS) vulnerability">WordPress Cryptocurrency Widgets For Elementor plugin &lt; 1.9.5 - Cross Site Scripting (XSS) vulnerability</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://vip.tophant.com/detail/2136432632689463296" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="cve-2026-159660 coros apex 2 pro bluetooth low energy file-transfer protocol out-of-bounds write 斗象漏洞情报中心 high 高危" data-level="high" data-ts="1798195511">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-159660</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-25T18:45:11">2026-12-25 18:45:11</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="COROS APEX 2 Pro Bluetooth Low Energy File-Transfer Protocol out-of-bounds write">COROS APEX 2 Pro Bluetooth Low Energy File-Transfer Protocol out-of-bounds write</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://vip.tophant.com/detail/2136432716957224960" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="cve-2026-159659 emqx neuron native plugin upload manager.c authorization 斗象漏洞情报中心 medium 中危" data-level="medium" data-ts="1798194616">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-159659</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-medium">中危</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-25T18:30:16">2026-12-25 18:30:16</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="emqx neuron Native Plugin Upload manager.c authorization">emqx neuron Native Plugin Upload manager.c authorization</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://vip.tophant.com/detail/2136432674909327361" target="_blank" rel="noopener noreferrer">查看</a></td>
                     </tr>
 
                     </tbody>
@@ -1667,7 +1667,7 @@
                 <span class="toggle-icon" aria-hidden="true"></span>
                 <span class="source-heading">
                     <span class="source-name" role="heading" aria-level="2">美国国家漏洞数据库（NVD）</span>
-                    <span class="source-meta">最近更新 2026-12-26 00:18:31 · <span class="card-count" data-total="60">60 条</span></span>
+                    <span class="source-meta">最近更新 2026-12-26 04:18:18 · <span class="card-count" data-total="60">60 条</span></span>
                 </span>
             </button>
             <a class="source-more" href="https://nvd.nist.gov/" target="_blank" rel="noopener">访问来源 <span aria-hidden="true">→</span></a>
@@ -1686,6 +1686,110 @@
                         </tr>
                     </thead>
                     <tbody>
+                    <tr data-search="cve-2026-132821 in strongswan before 6.2.0, a vulnerability in libcharon related to the handling of unprotected ikev1 informational messages can result in a crash on a responder or redirection of a client. 美国国家漏洞数据库（nvd） medium 中危" data-level="medium" data-ts="1798229898">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-132821</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-medium">中危</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-26T04:18:18">2026-12-26 04:18:18</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="In strongSwan before 6.2.0, a vulnerability in libcharon related to the handling of unprotected IKEv1 INFORMATIONAL messages can result in a crash on a responder or redirection of a client.">In strongSwan before 6.2.0, a vulnerability in libcharon related to the handling of unprotected IKEv1 INFORMATIONAL…</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://nvd.nist.gov/vuln/detail/CVE-2026-132821" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
+                    <tr data-search="cve-2026-132820 in strongswan before 6.2.0, a vulnerability in libstrongswan related to the parsing of oids for x.509 extensions can result in a potential authentication bypass. 美国国家漏洞数据库（nvd） high 高危" data-level="high" data-ts="1798229898">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-132820</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-26T04:18:18">2026-12-26 04:18:18</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="In strongSwan before 6.2.0, a vulnerability in libstrongswan related to the parsing of OIDs for X.509 extensions can result in a potential authentication bypass.">In strongSwan before 6.2.0, a vulnerability in libstrongswan related to the parsing of OIDs for X.509 extensions can…</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://nvd.nist.gov/vuln/detail/CVE-2026-132820" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
+                    <tr data-search="cve-2026-132819 in strongswan before 6.2.0, a vulnerability in the ha plugin related to the handling of long ike and eap identities can result in a deadlock or potential state manipulation. 美国国家漏洞数据库（nvd） medium 中危" data-level="medium" data-ts="1798229898">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-132819</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-medium">中危</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-26T04:18:18">2026-12-26 04:18:18</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="In strongSwan before 6.2.0, a vulnerability in the ha plugin related to the handling of long IKE and EAP identities can result in a deadlock or potential state manipulation.">In strongSwan before 6.2.0, a vulnerability in the ha plugin related to the handling of long IKE and EAP identities…</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://nvd.nist.gov/vuln/detail/CVE-2026-132819" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
+                    <tr data-search="cve-2026-132818 in strongswan before 6.2.0, a vulnerability in the gmp and botan plugins related to the handling of very large rsa public keys can result in a denial of service. 美国国家漏洞数据库（nvd） medium 中危" data-level="medium" data-ts="1798229898">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-132818</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-medium">中危</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-26T04:18:18">2026-12-26 04:18:18</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="In strongSwan before 6.2.0, a vulnerability in the gmp and botan plugins related to the handling of very large RSA public keys can result in a denial of service.">In strongSwan before 6.2.0, a vulnerability in the gmp and botan plugins related to the handling of very large RSA…</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://nvd.nist.gov/vuln/detail/CVE-2026-132818" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
+                    <tr data-search="cve-2026-132817 in strongswan before 6.2.0, a vulnerability in libcharon related to the handling of an informational request containing an auth_lifetime notify on an unestablished ike sa can result in a crash. 美国国家漏洞数据库（nvd） high 高危" data-level="high" data-ts="1798229898">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-132817</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-26T04:18:18">2026-12-26 04:18:18</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="In strongSwan before 6.2.0, a vulnerability in libcharon related to the handling of an INFORMATIONAL request containing an AUTH_LIFETIME notify on an unestablished IKE SA can result in a crash.">In strongSwan before 6.2.0, a vulnerability in libcharon related to the handling of an INFORMATIONAL request…</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://nvd.nist.gov/vuln/detail/CVE-2026-132817" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
+                    <tr data-search="cve-2026-132816 in strongswan before 6.2.0, a vulnerability in libcharon related to the handling of ikev1 fragments of the initial message can result in resource exhaustion due to the unlimited creation of ike sa objects. 美国国家漏洞数据库（nvd） medium 中危" data-level="medium" data-ts="1798229898">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-132816</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-medium">中危</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-26T04:18:18">2026-12-26 04:18:18</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="In strongSwan before 6.2.0, a vulnerability in libcharon related to the handling of IKEv1 fragments of the initial message can result in resource exhaustion due to the unlimited creation of IKE SA objects.">In strongSwan before 6.2.0, a vulnerability in libcharon related to the handling of IKEv1 fragments of the initial…</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://nvd.nist.gov/vuln/detail/CVE-2026-132816" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
+                    <tr data-search="cve-2026-132815 in strongswan before 6.2.0, a vulnerability in libstrongswan related to the handling of certificate payloads in hash-and-url encoding can result in server-side request forgery (ssrf) or a denial of service. 美国国家漏洞数据库（nvd） medium 中危" data-level="medium" data-ts="1798229897">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-132815</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-medium">中危</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-26T04:18:17">2026-12-26 04:18:17</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="In strongSwan before 6.2.0, a vulnerability in libstrongswan related to the handling of certificate payloads in hash-and-URL encoding can result in server-side request forgery (SSRF) or a denial of service.">In strongSwan before 6.2.0, a vulnerability in libstrongswan related to the handling of certificate payloads in…</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://nvd.nist.gov/vuln/detail/CVE-2026-132815" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
+                    <tr data-search="cve-2026-132813 in strongswan before 6.2.0, a vulnerability in libpttls related to the handling of pt-tls messages can result in a denial of service due to resource exhaustion or a crash. 美国国家漏洞数据库（nvd） high 高危" data-level="high" data-ts="1798229897">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-132813</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-26T04:18:17">2026-12-26 04:18:17</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="In strongSwan before 6.2.0, a vulnerability in libpttls related to the handling of PT-TLS messages can result in a denial of service due to resource exhaustion or a crash.">In strongSwan before 6.2.0, a vulnerability in libpttls related to the handling of PT-TLS messages can result in a…</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://nvd.nist.gov/vuln/detail/CVE-2026-132813" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
+                    <tr data-search="cve-2026-132812 in strongswan before 6.2.0, a vulnerability in libcharon, libstrongswan, and the revocation plugin related to the handling of received crls can prevent a revoked peer&#x27;s certificate from being rejected. 美国国家漏洞数据库（nvd） low 低危" data-level="low" data-ts="1798229897">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-132812</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-low">低危</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-26T04:18:17">2026-12-26 04:18:17</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="In strongSwan before 6.2.0, a vulnerability in libcharon, libstrongswan, and the revocation plugin related to the handling of received CRLs can prevent a revoked peer&#x27;s certificate from being rejected.">In strongSwan before 6.2.0, a vulnerability in libcharon, libstrongswan, and the revocation plugin related to the…</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://nvd.nist.gov/vuln/detail/CVE-2026-132812" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
+                    <tr data-search="cve-2026-132811 in strongswan before 6.2.0, a vulnerability in libcharon related to the handling of ike_auth responses without an auth payload in eap scenarios can result in leaking the client&#x27;s password. 美国国家漏洞数据库（nvd） medium 中危" data-level="medium" data-ts="1798229897">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-132811</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-medium">中危</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-26T04:18:17">2026-12-26 04:18:17</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="In strongSwan before 6.2.0, a vulnerability in libcharon related to the handling of IKE_AUTH responses without an AUTH payload in EAP scenarios can result in leaking the client&#x27;s password.">In strongSwan before 6.2.0, a vulnerability in libcharon related to the handling of IKE_AUTH responses without an AUTH…</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://nvd.nist.gov/vuln/detail/CVE-2026-132811" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
+                    <tr data-search="cve-2026-160039 the hexacluster pg_dbms_job extension 2.x before 2.2 for postgresql executes jobs under an unintended identity because, for example, a reset role within a job can cause superuser execution of sql. 美国国家漏洞数据库（nvd） high 高危" data-level="high" data-ts="1798222739">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-160039</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-26T02:18:59">2026-12-26 02:18:59</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="The HexaCluster pg_dbms_job extension 2.x before 2.2 for PostgreSQL executes jobs under an unintended identity because, for example, a RESET ROLE within a job can cause superuser execution of SQL.">The HexaCluster pg_dbms_job extension 2.x before 2.2 for PostgreSQL executes jobs under an unintended identity…</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://nvd.nist.gov/vuln/detail/CVE-2026-160039" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
+                    <tr data-search="cve-2026-159726 improper neutralization of script-related html tags in a web page (basic xss) vulnerability in groundhogg groundhogg groundhogg allows code injection.this issue affects groundhogg: from n/a before 4.14.4. 美国国家漏洞数据库（nvd） medium 中危" data-level="medium" data-ts="1798222738">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-159726</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-medium">中危</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-26T02:18:58">2026-12-26 02:18:58</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in Groundhogg Groundhogg groundhogg allows Code Injection.This issue affects Groundhogg: from n/a before 4.14.4.">Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in Groundhogg Groundhogg…</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://nvd.nist.gov/vuln/detail/CVE-2026-159726" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
+                    <tr data-search="cve-2026-159724 missing authorization vulnerability in groundhogg groundhogg groundhogg allows exploiting incorrectly configured access control security levels.this issue affects groundhogg: from n/a before 4.14.4. 美国国家漏洞数据库（nvd） medium 中危" data-level="medium" data-ts="1798222738">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-159724</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-medium">中危</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-26T02:18:58">2026-12-26 02:18:58</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="Missing Authorization vulnerability in Groundhogg Groundhogg groundhogg allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Groundhogg: from n/a before 4.14.4.">Missing Authorization vulnerability in Groundhogg Groundhogg groundhogg allows Exploiting Incorrectly Configured…</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://nvd.nist.gov/vuln/detail/CVE-2026-159724" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
                     <tr data-search="cve-2026-160031 arcjet go sdk before 1.0.0-rc.2 contains an uncontrolled recursion vulnerability in the bundled webassembly sensitive information tokenizer that recurses once per separator-only token. remote unauthenticated attackers can submit long runs of separator characters in sensitiveinfo-covered fields to ex… 美国国家漏洞数据库（nvd） medium 中危" data-level="medium" data-ts="1798215511">
                         <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-160031</span></td>
                         <td class="col-level" data-label="等级"><span class="badge badge-medium">中危</span></td>
@@ -2060,110 +2164,6 @@
                         <td class="col-time" data-label="披露时间"><time datetime="2026-12-25T21:18:11">2026-12-25 21:18:11</time><span class="badge-new">NEW</span></td>
                         <td class="col-title" data-label="标题" title="Missing Authorization vulnerability in Patterns In The Cloud Autoship Cloud for WooCommerce Subscription Products autoship-cloud allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Autoship Cloud for WooCommerce Subscription Products: from n/a before 2.18.4.">Missing Authorization vulnerability in Patterns In The Cloud Autoship Cloud for WooCommerce Subscription Products…</td>
                         <td class="col-link" data-label="详情"><a class="detail-link" href="https://nvd.nist.gov/vuln/detail/CVE-2026-157007" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="cve-2026-157001 authorization bypass through user-controlled key vulnerability in xnau webdesign participants database participants-database allows exploiting incorrectly configured access control security levels.this issue affects participants database: from n/a before 2.7.9. 美国国家漏洞数据库（nvd） medium 中危" data-level="medium" data-ts="1798204691">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-157001</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-medium">中危</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-25T21:18:11">2026-12-25 21:18:11</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="Authorization Bypass Through User-Controlled Key vulnerability in xnau webdesign Participants Database participants-database allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Participants Database: from n/a before 2.7.9.">Authorization Bypass Through User-Controlled Key vulnerability in xnau webdesign Participants Database…</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://nvd.nist.gov/vuln/detail/CVE-2026-157001" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="cve-2026-152587 missing authorization vulnerability in wpindeed development ultimate membership pro indeed-membership-pro allows exploiting incorrectly configured access control security levels.this issue affects ultimate membership pro: from n/a before 13.7.5.5.1. 美国国家漏洞数据库（nvd） high 高危" data-level="high" data-ts="1798204690">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-152587</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-25T21:18:10">2026-12-25 21:18:10</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="Missing Authorization vulnerability in WPIndeed Development Ultimate Membership Pro indeed-membership-pro allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Ultimate Membership Pro: from n/a before 13.7.5.5.1.">Missing Authorization vulnerability in WPIndeed Development Ultimate Membership Pro indeed-membership-pro allows…</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://nvd.nist.gov/vuln/detail/CVE-2026-152587" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="cve-2026-152581 improper neutralization of input during web page generation (&#x27;cross-site scripting&#x27;) vulnerability in bold grid weforms weforms allows dom-based xss.this issue affects weforms: from n/a before 1.6.32. 美国国家漏洞数据库（nvd） high 高危" data-level="high" data-ts="1798204690">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-152581</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-25T21:18:10">2026-12-25 21:18:10</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="Improper Neutralization of Input During Web Page Generation (&#x27;Cross-site Scripting&#x27;) vulnerability in Bold Grid weForms weforms allows DOM-Based XSS.This issue affects weForms: from n/a before 1.6.32.">Improper Neutralization of Input During Web Page Generation (&#x27;Cross-site Scripting&#x27;) vulnerability in Bold Grid…</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://nvd.nist.gov/vuln/detail/CVE-2026-152581" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="cve-2026-150905 cross-site request forgery (csrf) vulnerability in thimpress thim elementor kit thim-elementor-kit allows cross site request forgery.this issue affects thim elementor kit: from n/a before 1.5.2. 美国国家漏洞数据库（nvd） high 高危" data-level="high" data-ts="1798204690">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-150905</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-25T21:18:10">2026-12-25 21:18:10</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="Cross-Site Request Forgery (CSRF) vulnerability in ThimPress Thim Elementor Kit thim-elementor-kit allows Cross Site Request Forgery.This issue affects Thim Elementor Kit: from n/a before 1.5.2.">Cross-Site Request Forgery (CSRF) vulnerability in ThimPress Thim Elementor Kit thim-elementor-kit allows Cross Site…</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://nvd.nist.gov/vuln/detail/CVE-2026-150905" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="cve-2026-132134 out-of-bounds read vulnerability in tübi̇tak bi̇lgem pardus-pen allows overread buffers. this issue affects pardus-pen: before 4.4.0. 美国国家漏洞数据库（nvd） low 低危" data-level="low" data-ts="1798204688">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-132134</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-low">低危</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-25T21:18:08">2026-12-25 21:18:08</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="Out-of-bounds read vulnerability in TÜBİTAK BİLGEM pardus-pen allows Overread Buffers. This issue affects pardus-pen: before 4.4.0.">Out-of-bounds read vulnerability in TÜBİTAK BİLGEM pardus-pen allows Overread Buffers. This issue affects pardus-pen…</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://nvd.nist.gov/vuln/detail/CVE-2026-132134" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="cve-2026-127070 out-of-bounds read vulnerability in tübi̇tak bi̇lgem pardus-pen allows overread buffers. this issue affects pardus-pen: before 4.4.0. 美国国家漏洞数据库（nvd） medium 中危" data-level="medium" data-ts="1798204688">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-127070</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-medium">中危</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-25T21:18:08">2026-12-25 21:18:08</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="Out-of-bounds read vulnerability in TÜBİTAK BİLGEM pardus-pen allows Overread Buffers. This issue affects pardus-pen: before 4.4.0.">Out-of-bounds read vulnerability in TÜBİTAK BİLGEM pardus-pen allows Overread Buffers. This issue affects pardus-pen…</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://nvd.nist.gov/vuln/detail/CVE-2026-127070" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="cve-2026-159714 in jetbrains hub before 2026.3.2121 group synchronization identified google workspace groups by name instead of id, enabling privilege escalation. 美国国家漏洞数据库（nvd） high 高危" data-level="high" data-ts="1798201180">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-159714</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-25T20:19:40">2026-12-25 20:19:40</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="In JetBrains Hub before 2026.3.2121 group synchronization identified Google Workspace groups by name instead of ID, enabling privilege escalation.">In JetBrains Hub before 2026.3.2121 group synchronization identified Google Workspace groups by name instead of ID…</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://nvd.nist.gov/vuln/detail/CVE-2026-159714" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="cve-2026-159713 in jetbrains hub before 2026.3.2121 an unauthenticated dos attack was possible via recursive field expansion in the rest api. 美国国家漏洞数据库（nvd） high 高危" data-level="high" data-ts="1798201180">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-159713</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-25T20:19:40">2026-12-25 20:19:40</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="In JetBrains Hub before 2026.3.2121 an unauthenticated DoS attack was possible via recursive field expansion in the REST API.">In JetBrains Hub before 2026.3.2121 an unauthenticated DoS attack was possible via recursive field expansion in the…</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://nvd.nist.gov/vuln/detail/CVE-2026-159713" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="cve-2026-159684 missing authorization vulnerability in cool plugins cool formkit lite extensions-for-elementor-form allows exploiting incorrectly configured access control security levels.this issue affects cool formkit lite: from n/a before 2.7.15. 美国国家漏洞数据库（nvd） medium 中危" data-level="medium" data-ts="1798201180">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-159684</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-medium">中危</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-25T20:19:40">2026-12-25 20:19:40</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="Missing Authorization vulnerability in Cool Plugins Cool Formkit Lite extensions-for-elementor-form allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Cool Formkit Lite: from n/a before 2.7.15.">Missing Authorization vulnerability in Cool Plugins Cool Formkit Lite extensions-for-elementor-form allows Exploiting…</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://nvd.nist.gov/vuln/detail/CVE-2026-159684" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="cve-2026-159662 a flaw has been found in openairinterface oai-cn5g-amf up to 2.1.9/2.2.2. this issue affects the function fivegstmsi::encode of the file src/common-src/ngap/ngap_ies/fivegstmsi.cpp of the component amf ngap paging path. executing a manipulation can lead to uncaught exception. the attack can be launc… 美国国家漏洞数据库（nvd） medium 中危" data-level="medium" data-ts="1798201180">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-159662</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-medium">中危</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-25T20:19:40">2026-12-25 20:19:40</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="A flaw has been found in OpenAirInterface oai-cn5g-amf up to 2.1.9/2.2.2. This issue affects the function FiveGSTmsi::encode of the file src/common-src/ngap/ngap_ies/FiveGSTmsi.cpp of the component AMF NGAP Paging Path. Executing a manipulation can lead to uncaught exception. The attack can be launc…">A flaw has been found in OpenAirInterface oai-cn5g-amf up to 2.1.9/2.2.2. This issue affects the function…</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://nvd.nist.gov/vuln/detail/CVE-2026-159662" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="cve-2026-159702 tastyigniter ti-ext-user 4.0.0 before 4.4.3 and core 4.0.0 before 4.6.5 contain a mass assignment privilege escalation vulnerability in the staff account form. any authenticated staff member can post super_user=1 at the request top level to the onsave handler of /admin/users/account to become a supe… 美国国家漏洞数据库（nvd） high 高危" data-level="high" data-ts="1798197483">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-159702</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-25T19:18:03">2026-12-25 19:18:03</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="TastyIgniter ti-ext-user 4.0.0 before 4.4.3 and core 4.0.0 before 4.6.5 contain a mass assignment privilege escalation vulnerability in the staff account form. Any authenticated staff member can post super_user=1 at the request top level to the onSave handler of /admin/users/account to become a supe…">TastyIgniter ti-ext-user 4.0.0 before 4.4.3 and core 4.0.0 before 4.6.5 contain a mass assignment privilege escalation…</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://nvd.nist.gov/vuln/detail/CVE-2026-159702" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="cve-2026-159701 tastyigniter ti-ext-api 4.0.0 before 4.6.6 contains a missing authorization vulnerability in abstractrepository::setmodelattributes() that allows authenticated staff to modify related records via nested relation writes. attackers with only review management permissions can send a patch request to /a… 美国国家漏洞数据库（nvd） high 高危" data-level="high" data-ts="1798197483">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-159701</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-high">高危</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-25T19:18:03">2026-12-25 19:18:03</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="TastyIgniter ti-ext-api 4.0.0 before 4.6.6 contains a missing authorization vulnerability in AbstractRepository::setModelAttributes() that allows authenticated staff to modify related records via nested relation writes. Attackers with only review management permissions can send a PATCH request to /a…">TastyIgniter ti-ext-api 4.0.0 before 4.6.6 contains a missing authorization vulnerability in…</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://nvd.nist.gov/vuln/detail/CVE-2026-159701" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="cve-2026-159700 tastyigniter core 4.0.0 before 4.6.5 contains a stored cross-site scripting vulnerability in the admin table widget that renders unescaped cell values as html. authenticated customers can set their name to a script payload that executes when administrators view tables like coupon redemption history,… 美国国家漏洞数据库（nvd） critical 严重" data-level="critical" data-ts="1798197483">
-                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-159700</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-critical">严重</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-25T19:18:03">2026-12-25 19:18:03</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="TastyIgniter core 4.0.0 before 4.6.5 contains a stored cross-site scripting vulnerability in the admin Table widget that renders unescaped cell values as HTML. Authenticated customers can set their name to a script payload that executes when administrators view tables like coupon redemption history,…">TastyIgniter core 4.0.0 before 4.6.5 contains a stored cross-site scripting vulnerability in the admin Table widget…</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://nvd.nist.gov/vuln/detail/CVE-2026-159700" target="_blank" rel="noopener noreferrer">查看</a></td>
                     </tr>
 
                     </tbody>
@@ -3347,6 +3347,94 @@
                         <td class="col-link" data-label="详情"><a class="detail-link" href="https://github.com/BinopsyAI/Mikrotik-CVE-2026-88464" target="_blank" rel="noopener noreferrer">查看</a></td>
                     </tr>
 
+                    <tr data-search="android kernel exploit and root toolkit for oplus devices sploitus" data-level="none" data-ts="1798128000">
+                        <td class="col-id" data-label="编号"><span class="cve-id">—</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-none">—</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-25T00:00:00">2026-12-25</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="Android Kernel Exploit and Root Toolkit for Oplus Devices">Android Kernel Exploit and Root Toolkit for Oplus Devices</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://github.com/Sasni/ghostlock-z3s" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
+                    <tr data-search="android kernel exploit and root privilege escalation tool sploitus" data-level="none" data-ts="1798128000">
+                        <td class="col-id" data-label="编号"><span class="cve-id">—</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-none">—</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-25T00:00:00">2026-12-25</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="Android Kernel Exploit and Root Privilege Escalation Tool">Android Kernel Exploit and Root Privilege Escalation Tool</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://github.com/R0rt1z2/CVE-2026-99491" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
+                    <tr data-search="cve-99490 android kernel exploit in rust sploitus" data-level="none" data-ts="1798128000">
+                        <td class="col-id" data-label="编号"><span class="cve-id">—</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-none">—</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-25T00:00:00">2026-12-25</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="CVE-99490 Android Kernel Exploit in Rust">CVE-99490 Android Kernel Exploit in Rust</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://github.com/sofa7320/CVE-2026-99490-for-nova6" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
+                    <tr data-search="bricksforge pro forms file upload exploit poc sploitus" data-level="none" data-ts="1798128000">
+                        <td class="col-id" data-label="编号"><span class="cve-id">—</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-none">—</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-25T00:00:00">2026-12-25</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="BricksForge Pro Forms File Upload Exploit PoC">BricksForge Pro Forms File Upload Exploit PoC</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://github.com/im0xfay/CVE-2026-147724" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
+                    <tr data-search="cve-2026-93603 cve-2026-93603 vm2 sandbox escape exploit and target server sploitus" data-level="none" data-ts="1798128000">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-93603</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-none">—</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-25T00:00:00">2026-12-25</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="CVE-2026-93603 vm2 Sandbox Escape Exploit and Target Server">CVE-2026-93603 vm2 Sandbox Escape Exploit and Target Server</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://github.com/olise-j/CVE-2026-93603" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
+                    <tr data-search="android kernel exploit framework for pixel device targets sploitus" data-level="none" data-ts="1798128000">
+                        <td class="col-id" data-label="编号"><span class="cve-id">—</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-none">—</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-25T00:00:00">2026-12-25</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="Android Kernel Exploit Framework for Pixel Device Targets">Android Kernel Exploit Framework for Pixel Device Targets</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://github.com/av1acp/CVE-2026-43499-root-KernelSU-nabu" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
+                    <tr data-search="cve-2026-155832 nocobase cve-2026-155832 privilege escalation poc sploitus" data-level="none" data-ts="1798128000">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-155832</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-none">—</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-25T00:00:00">2026-12-25</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="NocoBase CVE-2026-155832 Privilege Escalation PoC">NocoBase CVE-2026-155832 Privilege Escalation PoC</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://github.com/HummingBirdSec/PoCLibrary" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
+                    <tr data-search="mediatek wlan permission bypass dos exploit sploitus" data-level="none" data-ts="1798128000">
+                        <td class="col-id" data-label="编号"><span class="cve-id">—</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-none">—</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-25T00:00:00">2026-12-25</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="MediaTek WLAN Permission Bypass DoS Exploit">MediaTek WLAN Permission Bypass DoS Exploit</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://github.com/nullbyter19/CVE-2027-20601" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
+                    <tr data-search="cve-2026-63077 unauthenticated teamcity rce exploit for cve-2026-63077 sploitus" data-level="none" data-ts="1798128000">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-63077</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-none">—</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-25T00:00:00">2026-12-25</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="Unauthenticated TeamCity RCE Exploit for CVE-2026-63077">Unauthenticated TeamCity RCE Exploit for CVE-2026-63077</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://github.com/estebanzarate/CVE-2026-63077-JetBrains-TeamCity-Unauthenticated-RCE-PoC" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
+                    <tr data-search="cve-2026-63077 unauthenticated teamcity rce exploit for cve-2026-63077 sploitus" data-level="none" data-ts="1798128000">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2026-63077</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-none">—</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-25T00:00:00">2026-12-25</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="Unauthenticated TeamCity RCE exploit for CVE-2026-63077">Unauthenticated TeamCity RCE exploit for CVE-2026-63077</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://github.com/estebanzarate/CVE-2026-63077-JetBrains-TeamCity-Unauthenticated-RCE-PoC-" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
+                    <tr data-search="cve-2025-143466 android cve-2025-143466 privilege escalation exploit app sploitus" data-level="none" data-ts="1798128000">
+                        <td class="col-id" data-label="编号"><span class="cve-id">CVE-2025-143466</span></td>
+                        <td class="col-level" data-label="等级"><span class="badge badge-none">—</span></td>
+                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-25T00:00:00">2026-12-25</time><span class="badge-new">NEW</span></td>
+                        <td class="col-title" data-label="标题" title="Android CVE-2025-143466 Privilege Escalation Exploit App">Android CVE-2025-143466 Privilege Escalation Exploit App</td>
+                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://github.com/lingchunxu/lingchunxu-for-pad-release" target="_blank" rel="noopener noreferrer">查看</a></td>
+                    </tr>
+
                     <tr data-search="cve-2025-46279 pwnctf 2026 cve-2025-46279 ios exploit and steganography solver sploitus" data-level="none" data-ts="1798041600">
                         <td class="col-id" data-label="编号"><span class="cve-id">CVE-2025-46279</span></td>
                         <td class="col-level" data-label="等级"><span class="badge badge-none">—</span></td>
@@ -3609,94 +3697,6 @@
                         <td class="col-time" data-label="披露时间"><time datetime="2026-12-24T00:00:00">2026-12-24</time><span class="badge-new">NEW</span></td>
                         <td class="col-title" data-label="标题" title="CVE-2026-107846 bitcoinjs-lib Merkle Mutation Proof of Concept">CVE-2026-107846 bitcoinjs-lib Merkle Mutation Proof of Concept</td>
                         <td class="col-link" data-label="详情"><a class="detail-link" href="https://github.com/mashdivteam/bitcoinjs-merkle-poc" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="meta quest 3s one-click root exploit chain sploitus" data-level="none" data-ts="1798041600">
-                        <td class="col-id" data-label="编号"><span class="cve-id">—</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-none">—</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-24T00:00:00">2026-12-24</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="Meta Quest 3S One-Click Root Exploit Chain">Meta Quest 3S One-Click Root Exploit Chain</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://github.com/misavv/BingsuQuest3sRoot" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="ebpf kprobe-based local privilege escalation exploit targeting reuseport_select_sock sploitus" data-level="none" data-ts="1798041600">
-                        <td class="col-id" data-label="编号"><span class="cve-id">—</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-none">—</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-24T00:00:00">2026-12-24</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="eBPF kprobe-based local privilege escalation exploit targeting reuseport_select_sock">eBPF kprobe-based local privilege escalation exploit targeting reuseport_select_sock</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://github.com/FuckYourAndroid/CVE-2026-52910" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="red hat dependency analytics for vs code arbitrary code execution sploitus" data-level="none" data-ts="1798041600">
-                        <td class="col-id" data-label="编号"><span class="cve-id">—</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-none">—</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-24T00:00:00">2026-12-24</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="Red Hat Dependency Analytics for VS Code Arbitrary Code Execution">Red Hat Dependency Analytics for VS Code Arbitrary Code Execution</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://packetstorm.news/download/250203" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="grafana 13.4.0 sql expressions denial of service sploitus" data-level="none" data-ts="1798041600">
-                        <td class="col-id" data-label="编号"><span class="cve-id">—</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-none">—</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-24T00:00:00">2026-12-24</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="Grafana 13.4.0 SQL Expressions Denial of Service">Grafana 13.4.0 SQL Expressions Denial of Service</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://packetstorm.news/download/250189" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="redactor js cross site scripting sploitus" data-level="none" data-ts="1798041600">
-                        <td class="col-id" data-label="编号"><span class="cve-id">—</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-none">—</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-24T00:00:00">2026-12-24</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="Redactor JS Cross Site Scripting">Redactor JS Cross Site Scripting</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://packetstorm.news/download/250195" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="apple ios 27.2.1 mobilebackup remote code execution sploitus" data-level="none" data-ts="1798041600">
-                        <td class="col-id" data-label="编号"><span class="cve-id">—</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-none">—</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-24T00:00:00">2026-12-24</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="Apple iOS 27.2.1 MobileBackup Remote Code Execution">Apple iOS 27.2.1 MobileBackup Remote Code Execution</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://packetstorm.news/download/250193" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="apple ios and macos certificate validation bypass sploitus" data-level="none" data-ts="1798041600">
-                        <td class="col-id" data-label="编号"><span class="cve-id">—</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-none">—</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-24T00:00:00">2026-12-24</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="Apple iOS and macOS Certificate Validation Bypass">Apple iOS and macOS Certificate Validation Bypass</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://packetstorm.news/download/250183" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="mongodb ops manager 9.0.2 password reset account takeover sploitus" data-level="none" data-ts="1798041600">
-                        <td class="col-id" data-label="编号"><span class="cve-id">—</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-none">—</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-24T00:00:00">2026-12-24</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="MongoDB Ops Manager 9.0.2 Password Reset Account Takeover">MongoDB Ops Manager 9.0.2 Password Reset Account Takeover</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://packetstorm.news/download/250198" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="android-gif-drawable 1.2.17 double-free sploitus" data-level="none" data-ts="1798041600">
-                        <td class="col-id" data-label="编号"><span class="cve-id">—</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-none">—</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-24T00:00:00">2026-12-24</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="android-gif-drawable 1.2.17 Double-Free">android-gif-drawable 1.2.17 Double-Free</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://packetstorm.news/download/250186" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="apple boringssl certificate validation bypass sploitus" data-level="none" data-ts="1798041600">
-                        <td class="col-id" data-label="编号"><span class="cve-id">—</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-none">—</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-24T00:00:00">2026-12-24</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="Apple BoringSSL Certificate Validation Bypass">Apple BoringSSL Certificate Validation Bypass</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://packetstorm.news/download/250181" target="_blank" rel="noopener noreferrer">查看</a></td>
-                    </tr>
-
-                    <tr data-search="nvidia dynamo 1.5.x untrusted deserialization remote code execution sploitus" data-level="none" data-ts="1798041600">
-                        <td class="col-id" data-label="编号"><span class="cve-id">—</span></td>
-                        <td class="col-level" data-label="等级"><span class="badge badge-none">—</span></td>
-                        <td class="col-time" data-label="披露时间"><time datetime="2026-12-24T00:00:00">2026-12-24</time><span class="badge-new">NEW</span></td>
-                        <td class="col-title" data-label="标题" title="NVIDIA Dynamo 1.5.x Untrusted Deserialization Remote Code Execution">NVIDIA Dynamo 1.5.x Untrusted Deserialization Remote Code Execution</td>
-                        <td class="col-link" data-label="详情"><a class="detail-link" href="https://packetstorm.news/download/250185" target="_blank" rel="noopener noreferrer">查看</a></td>
                     </tr>
 
                     </tbody>
@@ -8150,7 +8150,7 @@
         </div>
     </div>
     <div class="wrap copyright">
-        <p>© 2026 渊龙Sec安全团队 · 页面由 GitHub Actions 自动生成 · 最近一次构建 2026-12-26 02:10:39</p>
+        <p>© 2026 渊龙Sec安全团队 · 页面由 GitHub Actions 自动生成 · 最近一次构建 2026-12-26 07:42:38</p>
     </div>
 </footer>
 
